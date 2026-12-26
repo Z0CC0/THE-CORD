@@ -1,5 +1,11 @@
 # THE CORD
 
+<p>
+  <img alt="Windows 11" src="https://img.shields.io/badge/Windows-11-000?style=flat-square">
+  <img alt="macOS 15+" src="https://img.shields.io/badge/macOS-15+-000?style=flat-square">
+  <img alt="Discord 0.0.429 on macOS, build 700817" src="https://img.shields.io/badge/Discord-0.0.429%20macOS%20%C2%B7%20build%20700817-5865F2?style=flat-square&logo=discord&logoColor=white">
+</p>
+
 > [!IMPORTANT]
 > **This project is closed and no longer supported.** I have stopped updating it, so it is not guaranteed to work with current or future versions of Discord.
 >
@@ -23,6 +29,8 @@ pnpm install --frozen-lockfile
 pnpm build
 ```
 
+On macOS, open Discord once after installing or updating it, before `pnpm inject`: macOS checks a new version the first time it starts and blocks it if it is already modified.
+
 Close Discord completely, tray icon included, then:
 
 ```bash
@@ -44,7 +52,7 @@ On Windows you can double-click the scripts in [`windows/`](windows) instead:
 | `update-engine.cmd` | Merges the latest Vencord engine and builds |
 | `restart-discord.cmd` | Restarts Discord |
 
-It was developed and used on Windows. The engine and the installer also support Linux and macOS, but THE CORD has not been tested there, and some features (such as the Spotify media keys) are Windows only.
+It was developed and used on Windows. On macOS it was tested on 26 December 2026 with Discord 0.0.429 (build 700817) on macOS 27.2, Apple Silicon: it installs and all 13 plugins start. The engine and the installer also support Linux, but THE CORD has not been tested there. Some features (such as the Spotify media keys and the confirmation before Discord updates) are Windows only.
 
 ## Plugins
 
