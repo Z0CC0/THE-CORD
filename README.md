@@ -3,7 +3,7 @@
 <p>
   <img alt="Windows 11" src="https://img.shields.io/badge/Windows-11-000?style=flat-square">
   <img alt="macOS 15+" src="https://img.shields.io/badge/macOS-15+-000?style=flat-square">
-  <img alt="Discord 0.0.429 on macOS, build 700817" src="https://img.shields.io/badge/Discord-0.0.429%20macOS%20%C2%B7%20build%20700817-5865F2?style=flat-square&logo=discord&logoColor=white">
+  <img alt="Discord 1.0.9275 on Windows, 0.0.429 on macOS, build 700817" src="https://img.shields.io/badge/Discord-1.0.9275%20Windows%20%C2%B7%200.0.429%20macOS%20%C2%B7%20build%20700817-5865F2?style=flat-square&logo=discord&logoColor=white">
 </p>
 
 > [!IMPORTANT]
@@ -52,7 +52,7 @@ On Windows you can double-click the scripts in [`windows/`](windows) instead:
 | `update-engine.cmd` | Merges the latest Vencord engine and builds |
 | `restart-discord.cmd` | Restarts Discord |
 
-It was developed and used on Windows. On macOS it was tested on 26 December 2026 with Discord 0.0.429 (build 700817) on macOS 27.2, Apple Silicon: it installs and all 13 plugins start. The engine and the installer also support Linux, but THE CORD has not been tested there. Some features (such as the Spotify media keys and the confirmation before Discord updates) are Windows only.
+It was developed and used on Windows, where the current Discord version is 1.0.9275 (26 December 2026). On macOS it was tested on 26 December 2026 with Discord 0.0.429 (build 700817) on macOS 27.2, Apple Silicon: it installs and all 13 plugins start. The engine and the installer also support Linux, but THE CORD has not been tested there. Some features (such as the Spotify media keys and the confirmation before Discord updates) are Windows only.
 
 ## Plugins
 
