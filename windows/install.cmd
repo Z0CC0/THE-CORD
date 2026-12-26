@@ -1,5 +1,5 @@
 @echo off
-cd /d "%~dp0"
+cd /d "%~dp0.."
 tasklist /FI "IMAGENAME eq Discord.exe" /NH | find /I "Discord.exe" >nul
 if not errorlevel 1 (
     echo [THE CORD] Discord is running. Close it completely, tray icon included, then try again.

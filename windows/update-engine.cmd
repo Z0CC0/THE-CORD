@@ -1,5 +1,5 @@
 @echo off
-cd /d "%~dp0"
+cd /d "%~dp0.."
 echo [THE CORD] downloading the latest Vencord engine (upstream)...
 git remote get-url upstream >nul 2>&1 || git remote add upstream https://github.com/Vendicated/Vencord.git
 git fetch upstream main

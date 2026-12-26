@@ -1,5 +1,5 @@
 @echo off
-cd /d "%~dp0"
+cd /d "%~dp0.."
 echo [THE CORD] building...
 call pnpm build
 if errorlevel 1 (

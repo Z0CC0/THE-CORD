@@ -59,8 +59,8 @@ async function calculateGitChanges() {
 async function fetchUpdates() {
     const data = await githubGet("/releases/latest");
 
-    const hash = data.name.slice(data.name.lastIndexOf(" ") + 1);
-    if (hash === gitHash)
+    // THE CORD: releases are named after their version, not after a commit
+    if (data.tag_name === `v${VERSION}`)
         return false;
 
     data.assets.forEach(({ name, browser_download_url }) => {

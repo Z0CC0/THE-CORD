@@ -1,6 +1,6 @@
 {
     "name": "thecord",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "private": "true",
     "description": "Discord desktop client mod: few large plugins, one per topic. Engine derived from Vencord.",
     "homepage": "https://github.com/Z0CC0/THE-CORD#readme",

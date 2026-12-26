@@ -1,16 +1,16 @@
 # THE CORD
 
-A client mod for the Discord desktop app: a small number of large plugins, one per topic, each made of features with their own switch. The interface is available in English and eleven other languages.
+> [!IMPORTANT]
+> **This project is closed and no longer supported.** I have stopped updating it, so it is not guaranteed to work with current or future versions of Discord.
+>
+> This does not rule out future updates: requests for fixes can be opened in the [issues](https://github.com/Z0CC0/THE-CORD/issues) and may be considered, with no promise of an answer or a fix. You are free to [fork it](#modify-it) and carry it on.
 
-[Versione italiana](README.it.md)
+A client mod for the Discord desktop app: 13 plugins, one per topic, each made of features with their own switch. The interface is in English and 11 other languages.
 
 The engine (injector, webpack patcher, settings pages, updater, plugin API) derives from [Vencord](https://github.com/Vendicated/Vencord). THE CORD is not affiliated with Vencord or Discord.
 
-**Before you use it**
-
-- Client mods are against Discord's Terms of Service. Using one can put your account at risk.
-- It works with the regular Discord app, the one built on Electron. It does not work with Discord's native Rust client ("Phoenix").
-- The project is considered finished and is not actively maintained. Discord changes often: when an update breaks something, see [Updating the engine](#updating-the-engine). Forks are welcome.
+- Client mods are against Discord's Terms of Service: using one can put your account at risk.
+- It works only with the regular Discord app, built on Electron, not with the native Rust client ("Phoenix").
 
 ## Install
 
@@ -33,18 +33,18 @@ This downloads Vencord's command-line installer and points Discord at the `dist/
 
 To remove it, close Discord and run `pnpm uninject`.
 
-On Windows the same steps are available as files to double-click:
+On Windows you can double-click the scripts in [`windows/`](windows) instead:
 
-| File | What it does |
+| Script | What it does |
 |---|---|
-| `COSTRUISCI.cmd` | Builds |
-| `INIETTA.cmd` | Builds and installs into Discord |
-| `AGGIORNA.cmd` | Pulls the latest commits and builds |
-| `AGGIORNA-MOTORE.cmd` | Merges the latest Vencord engine and builds |
-| `RIAVVIA.cmd` | Restarts Discord |
-| `RIMUOVI.cmd` | Removes THE CORD from Discord |
+| `install.cmd` | Builds and installs into Discord |
+| `uninstall.cmd` | Removes THE CORD from Discord |
+| `build.cmd` | Builds only |
+| `update.cmd` | Pulls the latest commits and builds |
+| `update-engine.cmd` | Merges the latest Vencord engine and builds |
+| `restart-discord.cmd` | Restarts Discord |
 
-It is developed and used on Windows. The engine and the installer also support Linux and macOS, but THE CORD has not been tested there, and some features (such as the Spotify media keys) are Windows only.
+It was developed and used on Windows. The engine and the installer also support Linux and macOS, but THE CORD has not been tested there, and some features (such as the Spotify media keys) are Windows only.
 
 ## Plugins
 
@@ -74,14 +74,20 @@ Settings, QuickCSS and themes are in the `THE CORD` folder of your application d
 
 ## Modify it
 
-| Path | Content |
-|---|---|
-| `src/thecordplugins/` | THE CORD's plugins: start here |
-| `src/shared/brand.ts` | The visible name; change it for your own fork |
-| `src/plugins/`, `src/api/`, `src/webpack/`, `src/main/` | The engine, from Vencord |
-| `src/userplugins/` | Your private experiments, ignored by git |
-| `AGENTS.md` | Project rules, components and translations |
-| `.skills/authoring-plugins.md` | How plugins and patches work |
+```text
+src/
+  thecordplugins/   THE CORD's plugins: start here
+  shared/brand.ts   the visible name, to change in your own fork
+  userplugins/      your private experiments, ignored by git (create it)
+  everything else   the engine, from Vencord
+windows/            scripts to double-click
+docs/               how plugins and patches work, how to inspect Discord
+scripts/            build tools
+packages/           type definitions
+browser/            web build, from Vencord
+patches/            fix for a lint dependency
+AGENTS.md           project rules, components and translations
+```
 
 To add a plugin, create `src/thecordplugins/<name>/index.ts` (or `index.tsx`):
 
@@ -112,7 +118,7 @@ The updater inside Discord follows the `origin` remote of the clone it was built
 
 ### Updating the engine
 
-When a Discord update breaks the client, the fix usually comes from Vencord. On Windows run `AGGIORNA-MOTORE.cmd`. By hand:
+When a Discord update breaks the client, the fix usually comes from Vencord. On Windows run `windows/update-engine.cmd`. By hand:
 
 ```bash
 git remote add upstream https://github.com/Vendicated/Vencord.git

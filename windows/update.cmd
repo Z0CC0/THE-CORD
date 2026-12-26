@@ -1,5 +1,5 @@
 @echo off
-cd /d "%~dp0"
+cd /d "%~dp0.."
 echo [THE CORD] pulling the latest commits...
 git pull --ff-only
 if errorlevel 1 (

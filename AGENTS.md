@@ -2,10 +2,12 @@
 
 THE CORD is a Discord client mod whose engine derives from Vencord (GPL-3.0-or-later). Do not touch the copyright headers of the engine files.
 
+The project is closed: see the top of `README.md`.
+
 ## Rules
 
 - Plugins live in `src/thecordplugins/<name>/index.ts(x)`. Never in `src/plugins/`, which holds the engine only (`_api`, `_core`).
-- Change the engine as little as possible: every line changed in `src/` outside `thecordplugins` is one more conflict when `upstream/main` is merged. Exceptions already made: `src/shared/brand.ts`, titles in `src/plugins/_core/settings.tsx`, the data folder in `src/main/utils/constants.ts` and `src/main/patcher.ts`, `pluginDirs` in `scripts/build/common.mjs` and `scripts/build/build.mjs`.
+- Change the engine as little as possible: every line changed in `src/` outside `thecordplugins` is one more conflict when `upstream/main` is merged. Exceptions already made: `src/shared/brand.ts`, titles in `src/plugins/_core/settings.tsx`, the data folder in `src/main/utils/constants.ts` and `src/main/patcher.ts`, `pluginDirs` in `scripts/build/common.mjs` and `scripts/build/build.mjs`, the version check in `src/main/updater/http.ts`.
 - Dependencies added on top of Vencord (each one is a possible conflict in `package.json` and the lockfile): `mediabunny` (video compression in `chat/comprimi`, MPL-2.0), with the `@types/dom-webcodecs` override in `pnpm-workspace.yaml` that makes it work with TypeScript 6.
 - A plugin made of several parts keeps each part's languages in that part's folder and joins them with `mergeTranslations` (`src/thecordplugins/lingua/merge.ts`); see `sistema/lang/index.ts`.
 - The visible name comes only from `BRAND` in `src/shared/brand.ts`.
@@ -22,6 +24,10 @@ THE CORD is a Discord client mod whose engine derives from Vencord (GPL-3.0-or-l
 - `pnpm testTsc` checks the types.
 - `pnpm lint` checks the style with oxlint (`.oxlintrc.json`); `pnpm lint --fix` sorts the imports by itself.
 - `pnpm fmt` formats CSS, JSON and YAML with oxfmt; `pnpm fmt:check` only checks.
+
+## Releases
+
+Bump `version` in `package.json`, write the notes in `.github/releases/v<version>.md`, then push the tag `v<version>`: `.github/workflows/release.yml` builds and publishes it. The updater of standalone builds (`src/main/updater/http.ts`) compares that tag with its own version.
 
 ## Components
 
