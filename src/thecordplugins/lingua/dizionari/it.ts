@@ -1,0 +1,217 @@
+/*
+ * THE CORD, a Discord client mod (engine derived from Vencord)
+ * Copyright (c) 2026 Z0CC0 and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+/*
+ * Italian for the engine's own interface (settings section, plugin list,
+ * plugin modal, updater, notifications, prompts). Keys are the exact English
+ * text nodes as rendered. Plugins ship their own strings in a `translations.it`
+ * map on the plugin object.
+ */
+
+import type { LanguagePack, Rule, Strings } from "../types";
+
+const strings: Strings = {
+    // ---- Lingua plugin
+    "Language": "Lingua",
+    "Language of THE CORD's interface": "Lingua dell'interfaccia di THE CORD",
+    "Same as Discord": "Come Discord",
+    "English": "Inglese",
+    "Shows THE CORD's interface in your language (follows Discord's language, or pick one). Turn it off for English": "Mostra l'interfaccia di THE CORD nella tua lingua (segue quella di Discord, o scegline una). Spegnilo per l'inglese",
+
+    // ---- sidebar
+    "Plugins": "Plugin",
+    "Themes": "Temi",
+    "THE CORD Settings": "Impostazioni THE CORD",
+
+    // ---- main tab
+    "Quick Actions": "Azioni rapide",
+    "Notification Log": "Registro notifiche",
+    "Edit QuickCSS": "Modifica QuickCSS",
+    "Relaunch Discord": "Riavvia Discord",
+    "Open Settings Folder": "Apri cartella impostazioni",
+    "View Source Code": "Codice sorgente",
+    "Settings": "Impostazioni",
+    "Hint: You can change the position of this settings section in the": "Suggerimento: la posizione di questa sezione si cambia nelle",
+    "settings of the Settings plugin": "impostazioni del plugin Settings",
+    "Enable Custom CSS": "Abilita CSS personalizzato",
+    "Apply your configured QuickCSS": "Applica il QuickCSS che hai scritto",
+    "Enable React Developer Tools": "Abilita React Developer Tools",
+    "Mainly useful for plugin developers. Ignore this if you don't know what it is": "Serve a chi sviluppa plugin. Se non sai cos'e', lascialo spento",
+    "Disable the window frame": "Togli la cornice della finestra",
+    "Enable the system's title bar in addition to Discord's custom one": "Mostra la barra del titolo di Windows oltre a quella di Discord",
+    "Enable window transparency": "Finestra trasparente",
+    "A theme that supports transparency is required or this will do nothing. Stops the window from being resizable as a side effect": "Serve un tema che supporti la trasparenza, altrimenti non cambia nulla. Effetto collaterale: la finestra non si ridimensiona piu'",
+    "Register Ctrl+Q as shortcut to close Discord (Alternative to Alt+F4)": "Ctrl+Q chiude Discord (alternativa ad Alt+F4)",
+    "Disable minimum window size": "Nessuna dimensione minima della finestra",
+    "Allows you to resize the window to any size, even smaller than Discord's minimum size": "Permette di rimpicciolire la finestra oltre il minimo di Discord",
+    "Block Discord Analytics": "Blocca le statistiche di Discord",
+    "Updates": "Aggiornamenti",
+    "Backup & Restore": "Backup e ripristino",
+
+    // ---- updater
+    "Automatically update": "Aggiorna da solo",
+    "Automatically update THE CORD without confirmation prompt": "Aggiorna THE CORD senza chiedere conferma",
+    "Get notified when an automatic update completes": "Avvisami quando un aggiornamento automatico e' finito",
+    "Show a notification when THE CORD automatically updates": "Mostra una notifica quando THE CORD si aggiorna da solo",
+    "Repo": "Repository",
+    "Failed to retrieve - check console": "Impossibile leggerlo: guarda la console",
+    "Loading...": "Caricamento...",
+    "Check for Updates": "Cerca aggiornamenti",
+    "Update Now": "Aggiorna adesso",
+    "Up to Date!": "Tutto aggiornato!",
+    "No updates found!": "Nessun aggiornamento trovato!",
+    "There is 1 Update": "C'e' 1 aggiornamento",
+    "Update Success!": "Aggiornamento riuscito!",
+    "Successfully updated. Restart now to apply the changes?": "Aggiornato. Riavviare adesso per applicare le modifiche?",
+    "Restart": "Riavvia",
+    "Not now!": "Non ora",
+    "Failed to check updates. Check the console for more info": "Controllo aggiornamenti fallito. Dettagli nella console",
+    "An unknown error occurred": "Errore sconosciuto",
+    "Oops!": "Ops!",
+    "OK": "OK",
+    "A THE CORD update is available!": "C'e' un aggiornamento di THE CORD!",
+    "Click here to view the update": "Clicca qui per vederlo",
+    "THE CORD has been updated!": "THE CORD e' stato aggiornato!",
+    "Click here to restart": "Clicca qui per riavviare",
+
+    // ---- backup
+    "Warning": "Attenzione",
+    "Importing a settings file will overwrite your current settings.": "Importare un file di impostazioni sovrascrive quelle attuali.",
+    "You can import and export your THE CORD settings as a JSON file.": "Puoi importare ed esportare le impostazioni di THE CORD come file JSON.",
+    "This allows you to easily transfer your settings to another device,": "Cosi' le porti su un altro PC",
+    "or recover your settings after reinstalling THE CORD or Discord.": "o le recuperi dopo aver reinstallato THE CORD o Discord.",
+    "Settings Export contains:": "L'esportazione contiene:",
+    "— Custom QuickCSS": "— QuickCSS personalizzato",
+    "— Theme Links": "— Link dei temi",
+    "— Plugin Settings": "— Impostazioni dei plugin",
+    "Import Settings": "Importa impostazioni",
+    "Export Settings": "Esporta impostazioni",
+
+    // ---- notifications
+    "Notifications": "Notifiche",
+    "Notification Settings": "Impostazioni notifiche",
+    "Notification Style": "Stile delle notifiche",
+    "Only use Desktop notifications when Discord is not focused": "Notifiche di sistema solo quando Discord non e' in primo piano",
+    "Always use Desktop notifications": "Sempre notifiche di sistema",
+    "Always use Vencord notifications": "Sempre notifiche interne",
+    "Desktop Notifications": "Notifiche di sistema",
+    ": Native Desktop notifications (like when you get a ping)": ": le notifiche native di Windows (come quando ti menzionano)",
+    "Vencord Notifications": "Notifiche interne",
+    ": These are in-app notifications": ": compaiono dentro Discord",
+    "Notification Position": "Posizione delle notifiche",
+    "Top Right": "In alto a destra",
+    "Bottom Right": "In basso a destra",
+    "Notification Timeout": "Durata delle notifiche",
+    "Set to 0s to never automatically time out": "0s = non spariscono da sole",
+    "Notification Log Limit": "Limite del registro notifiche",
+    "The amount of notifications to save in the log until old ones are removed.": "Quante notifiche tenere nel registro prima di cancellare le vecchie.",
+    "Set to": "Imposta a",
+    "to disable Notification log and": "per disattivare il registro e",
+    "to never automatically remove old Notifications": "per non cancellare mai le vecchie",
+    "Desktop Notification Permission denied": "Permesso per le notifiche di sistema negato",
+    "You have denied Notification Permissions. Thus, Desktop notifications will not work!": "Hai negato il permesso per le notifiche, quindi quelle di sistema non funzioneranno.",
+    "Clear Notification Log": "Svuota il registro",
+    "Do it!": "Vai",
+    "Dismiss Notification": "Chiudi notifica",
+
+    // ---- plugins tab
+    "Plugin Management": "Gestione plugin",
+    "Press the cog wheel or info icon to get more info on a plugin": "Premi l'ingranaggio o l'icona info per i dettagli di un plugin",
+    "Plugins with a cog wheel have settings you can modify!": "I plugin con l'ingranaggio hanno impostazioni modificabili",
+    "Search for a plugin...": "Cerca un plugin...",
+    "Filter by Type": "Filtra per tipo",
+    "Filter by Tags": "Filtra per tag",
+    "Show All": "Tutti",
+    "Show Enabled": "Attivi",
+    "Show Disabled": "Disattivi",
+    "Show New": "Nuovi",
+    "Show Favorites": "Preferiti",
+    "Show API Plugins": "Plugin API",
+    "Show UserPlugins": "Plugin utente",
+    "No plugins meet the search criteria.": "Nessun plugin corrisponde alla ricerca.",
+    "Are you looking for:": "Cercavi:",
+    "Restart required!": "Serve un riavvio!",
+    "The following plugins require a restart:": "Questi plugin richiedono un riavvio:",
+    "This plugin is required by:": "Questo plugin serve a:",
+    "This plugin is required for THE CORD to function.": "Questo plugin e' necessario al funzionamento di THE CORD.",
+    "Manage plugin UI elements": "Elementi dell'interfaccia dei plugin",
+    "Chatbar Buttons": "Pulsanti della barra di chat",
+    "These are the buttons on the right side of the chat input bar": "I pulsanti a destra della casella di chat",
+    "Message Popover Buttons": "Pulsanti sui messaggi",
+    "These are the floating buttons on the right when you hover over a message": "I pulsanti che compaiono a destra passando sopra un messaggio",
+    "Required Plugins": "Plugin obbligatori",
+    "NEW": "NUOVO",
+
+    // ---- plugin modal
+    "Authors": "Autori",
+    "There are no settings for this plugin.": "Questo plugin non ha impostazioni.",
+    "View more info": "Altre informazioni",
+    "View source code": "Codice sorgente",
+    "An error occurred while rendering this plugin's custom Info Component": "Errore nel disegnare il pannello informativo di questo plugin",
+    "Enter a value": "Scrivi un valore",
+    "Enter a number": "Scrivi un numero",
+    "Select an option": "Scegli un'opzione",
+    "Invalid input provided": "Valore non valido",
+    "Restart to apply changes!": "Riavvia per applicare!",
+
+    // ---- Settings core plugin
+    "Adds Settings UI and debug info": "Aggiunge la pagina impostazioni e le informazioni di debug",
+    "Settings Location": "Posizione della sezione",
+    "Where to put the THE CORD settings section": "Dove mettere la sezione THE CORD nelle impostazioni",
+    "At the very top": "In cima",
+    "Above the Nitro section": "Sopra la sezione Nitro",
+    "Below the Nitro section": "Sotto la sezione Nitro",
+    "Above Activity Settings": "Sopra le impostazioni attivita'",
+    "Below Activity Settings": "Sotto le impostazioni attivita'",
+    "At the very bottom": "In fondo",
+    "Include Vencord Info When Copying": "Includi le info di THE CORD nella copia",
+    "Also copy THE CORD info (THE CORD, Electron, Chromium) when clicking the version info in the bottom left area of the Settings page": "Copia anche le info di THE CORD (THE CORD, Electron, Chromium) cliccando la versione in basso a sinistra nelle impostazioni",
+    "Disables Discord's analytics and crash reporting": "Disattiva statistiche e segnalazioni di crash di Discord",
+    "Disable Analytics": "Disattiva statistiche",
+    "Disable Discord's tracking (analytics/'science')": "Disattiva il tracciamento di Discord (analytics/'science')",
+
+    // ---- prompts
+    "Restart Required": "Riavvio necessario",
+    "A restart is required to apply this change": "Per applicare questa modifica serve un riavvio",
+    "Restart now": "Riavvia adesso",
+    "Later!": "Dopo",
+    "Are you sure?": "Sei sicuro?",
+    "Nevermind": "Lascia stare",
+    "Oh no!": "Oh no!",
+
+    // ---- themes
+    "Theme Performance": "Prestazioni dei temi",
+    "Local Themes": "Temi locali",
+    "Online Themes": "Temi online",
+    "Open Themes Folder": "Apri cartella temi",
+    "Load missing Themes": "Carica temi mancanti",
+    "Find Themes:": "Dove trovare temi:",
+    "BetterDiscord theme list": "lista temi di BetterDiscord",
+    "External Resources": "Risorse esterne",
+    "For security reasons, loading resources (styles, fonts, images, ...) from most sites is blocked.": "Per sicurezza, caricare risorse (stili, font, immagini...) dalla maggior parte dei siti e' bloccato.",
+    "Make sure all your assets are hosted on GitHub, GitLab, Codeberg, Imgur, Discord or Google Fonts.": "Tieni le risorse su GitHub, GitLab, Codeberg, Imgur, Discord o Google Fonts.",
+    "If using the BD site, click on \"Download\" and place the downloaded .theme.css file into your themes folder.": "Dal sito BD: clicca \"Download\" e metti il file .theme.css nella cartella dei temi.",
+    "Paste links to css files here": "Incolla qui i link ai file CSS",
+    "One link per line": "Un link per riga",
+    "Make sure to use direct links to files (raw or github.io)!": "Usa link diretti ai file (raw o github.io)!",
+    "You can prefix lines with @light or @dark to toggle them based on your Discord theme": "Metti @light o @dark davanti a una riga per attivarla solo con quel tema di Discord",
+    "Enter Theme Links...": "Link dei temi...",
+    "Website": "Sito",
+    "Invalid or expired invite": "Invito non valido o scaduto",
+    "Blocked Resources": "Risorse bloccate",
+    "Blocked URLs": "URL bloccati",
+    "Some images, styles, or fonts were blocked because they come from disallowed domains.": "Alcune immagini, stili o font sono stati bloccati perche' vengono da domini non ammessi.",
+    "It is highly recommended to move them to GitHub or Imgur. But you may also allow domains if you fully trust them.": "Meglio spostarli su GitHub o Imgur. Puoi anche autorizzare i domini di cui ti fidi del tutto.",
+};
+
+const rules: Rule[] = [
+    [/^There are (\d+) Updates$/, "Ci sono $1 aggiornamenti"],
+    [/^This will permanently remove (\d+) notifications?\. This action cannot be undone\.$/, "Verranno cancellate per sempre $1 notifiche. Non si torna indietro."],
+    [/^Failed to render the (.+) tab\. If this issue persists, try using the installer to reinstall!$/, "La scheda $1 non si e' caricata. Se continua, reinstalla con l'installer."],
+    [/^(\d+) plugins? (?:require|requires) a restart$/, "$1 plugin richiedono un riavvio"],
+];
+
+export default { code: "it", name: "Italiano", strings, rules } satisfies LanguagePack;

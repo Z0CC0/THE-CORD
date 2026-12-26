@@ -1,0 +1,413 @@
+/* Libreria: the library window. Discord's own colour variables only. */
+
+.tc-lib-root {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: min(74vh, 780px);
+    min-height: 420px;
+    color: var(--text-default);
+}
+
+.tc-lib-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+
+.tc-lib-tabs,
+.tc-lib-sort {
+    display: flex;
+    gap: 4px;
+}
+
+.tc-lib-sort {
+    margin-left: auto;
+}
+
+.tc-lib-search {
+    flex: 1;
+    min-width: 180px;
+}
+
+.tc-lib-chip {
+    max-width: 220px;
+    padding: 5px 10px;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    background: var(--background-mod-subtle);
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.tc-lib-chip:hover {
+    color: var(--text-default);
+}
+
+.tc-lib-chip-on {
+    border-color: transparent;
+    background: var(--brand-500);
+    color: var(--white);
+}
+
+.tc-lib-chip-on:hover {
+    color: var(--white);
+}
+
+/* ---- pickers */
+
+.tc-lib-picker {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.tc-lib-chip-clear {
+    padding: 2px 6px;
+    border: 0;
+    background: none;
+    color: var(--text-muted);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.tc-lib-chip-clear:hover {
+    color: var(--text-default);
+}
+
+.tc-lib-pop {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 280px;
+    padding: 8px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    background: var(--background-secondary);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 30%);
+}
+
+.tc-lib-pop-list {
+    display: flex;
+    flex-direction: column;
+    max-height: 300px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.tc-lib-option {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 5px 8px;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: var(--text-default);
+    font-family: inherit;
+    font-size: 13px;
+    text-align: left;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.tc-lib-option:hover,
+.tc-lib-option-on {
+    background: var(--background-mod-strong);
+}
+
+.tc-lib-option-hint,
+.tc-lib-pop-note {
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.tc-lib-pop-note {
+    padding: 6px 8px;
+}
+
+.tc-lib-input {
+    box-sizing: border-box;
+    padding: 5px 8px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    background: var(--input-background, var(--background-mod-subtle));
+    color: var(--text-default);
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.tc-lib-date {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+/* ---- the windowed area */
+
+.tc-lib-scroller {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.tc-lib-canvas {
+    position: relative;
+}
+
+.tc-lib-cells {
+    position: absolute;
+    right: 0;
+    left: 0;
+    display: grid;
+}
+
+.tc-lib-note {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+    padding: 36px 12px;
+    color: var(--text-muted);
+    font-size: 14px;
+    text-align: center;
+}
+
+/* ---- media tiles */
+
+.tc-lib-tile {
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--background-secondary);
+    cursor: pointer;
+}
+
+.tc-lib-tile:hover,
+.tc-lib-tile:focus-visible {
+    outline: 2px solid var(--brand-500);
+    outline-offset: -2px;
+}
+
+.tc-lib-thumb {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tc-lib-thumb-over {
+    position: absolute;
+    inset: 0;
+}
+
+/* a spoiler stays blurred until you point at it */
+.tc-lib-spoiler:not(:hover) .tc-lib-thumb {
+    filter: blur(18px);
+}
+
+.tc-lib-gone .tc-lib-thumb {
+    opacity: 0.55;
+}
+
+.tc-lib-blank {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: var(--text-muted);
+}
+
+.tc-lib-badge {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--background-mod-strong);
+    color: var(--text-default);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    backdrop-filter: blur(6px);
+}
+
+.tc-lib-badge-gone {
+    right: 5px;
+    left: auto;
+    background: var(--status-danger);
+    color: var(--white);
+}
+
+.tc-lib-caption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    gap: 6px;
+    justify-content: space-between;
+    padding: 4px 6px;
+    background: var(--background-secondary);
+    color: var(--text-default);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.tc-lib-caption > :first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ---- link and file rows */
+
+.tc-lib-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    min-width: 0;
+    padding: 0 8px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.tc-lib-row:hover,
+.tc-lib-row:focus-visible {
+    background: var(--background-mod-subtle);
+}
+
+.tc-lib-row-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--background-secondary);
+    color: var(--text-muted);
+}
+
+.tc-lib-row-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tc-lib-row-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.tc-lib-row-title {
+    overflow: hidden;
+    color: var(--text-default);
+    font-size: 14px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tc-lib-row-sub {
+    display: flex;
+    gap: 6px;
+    overflow: hidden;
+    color: var(--text-muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.tc-lib-row-sub > * + *::before {
+    margin-right: 6px;
+    content: "·";
+}
+
+.tc-lib-gone .tc-lib-row-title {
+    text-decoration: line-through;
+}
+
+.tc-lib-gone-text {
+    color: var(--status-danger);
+}
+
+.tc-lib-more {
+    flex-shrink: 0;
+    padding: 4px 8px;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: var(--text-muted);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.tc-lib-more:hover {
+    background: var(--background-mod-strong);
+    color: var(--text-default);
+}
+
+/* ---- foot */
+
+.tc-lib-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    padding-top: 6px;
+    border-top: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.tc-lib-spacer {
+    flex: 1;
+}
+
+.tc-lib-warn {
+    color: var(--status-warning);
+}
+
+/* ---- video and audio preview */
+
+.tc-lib-player {
+    display: flex;
+    justify-content: center;
+}
+
+.tc-lib-player video {
+    max-width: 100%;
+    max-height: 68vh;
+    border-radius: 6px;
+}
+
+.tc-lib-player audio {
+    width: 100%;
+}
+
+/* ---- settings panel */
+
+.tc-lib-storage {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}

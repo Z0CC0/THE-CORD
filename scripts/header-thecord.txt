@@ -1,0 +1,3 @@
+THE CORD, a Discord client mod (engine derived from Vencord)
+Copyright (c) {year} {author}
+SPDX-License-Identifier: GPL-3.0-or-later

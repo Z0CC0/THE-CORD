@@ -1,0 +1,217 @@
+/*
+ * THE CORD, a Discord client mod (engine derived from Vencord)
+ * Copyright (c) 2026 Z0CC0 and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+/*
+ * Turkish for the engine's own interface (settings section, plugin list,
+ * plugin modal, updater, notifications, prompts). Keys are the exact English
+ * text nodes as rendered. Plugins ship their own strings in a `translations.tr`
+ * map on the plugin object.
+ */
+
+import type { LanguagePack, Rule, Strings } from "../types";
+
+const strings: Strings = {
+    // ---- Lingua plugin
+    "Language": "Dil",
+    "Language of THE CORD's interface": "THE CORD arayüz dili",
+    "Same as Discord": "Discord ile aynı",
+    "English": "İngilizce",
+    "Shows THE CORD's interface in your language (follows Discord's language, or pick one). Turn it off for English": "THE CORD arayüzünü kendi dilinde gösterir (Discord'u izler ya da seç). İngilizce için kapat",
+
+    // ---- sidebar
+    "Plugins": "Eklentiler",
+    "Themes": "Temalar",
+    "THE CORD Settings": "THE CORD Ayarları",
+
+    // ---- main tab
+    "Quick Actions": "Hızlı İşlemler",
+    "Notification Log": "Bildirim Günlüğü",
+    "Edit QuickCSS": "QuickCSS'i Düzenle",
+    "Relaunch Discord": "Discord'u Yeniden Başlat",
+    "Open Settings Folder": "Ayarlar Klasörünü Aç",
+    "View Source Code": "Kaynak Kodunu Görüntüle",
+    "Settings": "Ayarlar",
+    "Hint: You can change the position of this settings section in the": "İpucu: Bu ayarlar bölümünün konumunu şuradan değiştirebilirsin:",
+    "settings of the Settings plugin": "Settings eklentisinin ayarları",
+    "Enable Custom CSS": "Özel CSS'i Etkinleştir",
+    "Apply your configured QuickCSS": "Yazdığın QuickCSS'i uygular",
+    "Enable React Developer Tools": "React Developer Tools'u Etkinleştir",
+    "Mainly useful for plugin developers. Ignore this if you don't know what it is": "Çoğunlukla eklenti geliştiricileri için yararlıdır. Ne olduğunu bilmiyorsan görmezden gel",
+    "Disable the window frame": "Pencere çerçevesini kapat",
+    "Enable the system's title bar in addition to Discord's custom one": "Discord'un kendi başlık çubuğuna ek olarak sistemin başlık çubuğunu da göster",
+    "Enable window transparency": "Pencere saydamlığını etkinleştir",
+    "A theme that supports transparency is required or this will do nothing. Stops the window from being resizable as a side effect": "Saydamlığı destekleyen bir tema gerekir, yoksa hiçbir şey değişmez. Yan etki olarak pencere yeniden boyutlandırılamaz",
+    "Register Ctrl+Q as shortcut to close Discord (Alternative to Alt+F4)": "Ctrl+Q'yu Discord'u kapatma kısayolu olarak kaydet (Alt+F4'e alternatif)",
+    "Disable minimum window size": "En küçük pencere boyutunu kaldır",
+    "Allows you to resize the window to any size, even smaller than Discord's minimum size": "Pencereyi Discord'un en küçük boyutundan bile küçük olacak şekilde istediğin boyuta getirmeni sağlar",
+    "Block Discord Analytics": "Discord Analizlerini Engelle",
+    "Updates": "Güncellemeler",
+    "Backup & Restore": "Yedekle ve Geri Yükle",
+
+    // ---- updater
+    "Automatically update": "Otomatik güncelle",
+    "Automatically update THE CORD without confirmation prompt": "THE CORD'u onay istemeden otomatik güncelle",
+    "Get notified when an automatic update completes": "Otomatik güncelleme tamamlanınca bildirim al",
+    "Show a notification when THE CORD automatically updates": "THE CORD otomatik güncellendiğinde bildirim göster",
+    "Repo": "Depo",
+    "Failed to retrieve - check console": "Alınamadı - konsolu kontrol et",
+    "Loading...": "Yükleniyor...",
+    "Check for Updates": "Güncellemeleri Denetle",
+    "Update Now": "Şimdi Güncelle",
+    "Up to Date!": "Güncel!",
+    "No updates found!": "Güncelleme bulunamadı!",
+    "There is 1 Update": "1 güncelleme var",
+    "Update Success!": "Güncelleme Başarılı!",
+    "Successfully updated. Restart now to apply the changes?": "Güncelleme tamamlandı. Değişiklikleri uygulamak için şimdi yeniden başlatılsın mı?",
+    "Restart": "Yeniden Başlat",
+    "Not now!": "Şimdi değil!",
+    "Failed to check updates. Check the console for more info": "Güncellemeler denetlenemedi. Ayrıntılar için konsolu kontrol et",
+    "An unknown error occurred": "Bilinmeyen bir hata oluştu",
+    "Oops!": "Hay aksi!",
+    "OK": "Tamam",
+    "A THE CORD update is available!": "Yeni bir THE CORD güncellemesi var!",
+    "Click here to view the update": "Güncellemeyi görmek için buraya tıkla",
+    "THE CORD has been updated!": "THE CORD güncellendi!",
+    "Click here to restart": "Yeniden başlatmak için buraya tıkla",
+
+    // ---- backup
+    "Warning": "Uyarı",
+    "Importing a settings file will overwrite your current settings.": "Bir ayar dosyası içe aktarmak mevcut ayarlarının üzerine yazar.",
+    "You can import and export your THE CORD settings as a JSON file.": "THE CORD ayarlarını JSON dosyası olarak içe ve dışa aktarabilirsin.",
+    "This allows you to easily transfer your settings to another device,": "Böylece ayarlarını başka bir cihaza kolayca taşıyabilir,",
+    "or recover your settings after reinstalling THE CORD or Discord.": "ya da THE CORD veya Discord'u yeniden kurduktan sonra geri alabilirsin.",
+    "Settings Export contains:": "Dışa aktarılan ayarlar şunları içerir:",
+    "— Custom QuickCSS": "— Özel QuickCSS",
+    "— Theme Links": "— Tema Bağlantıları",
+    "— Plugin Settings": "— Eklenti Ayarları",
+    "Import Settings": "Ayarları İçe Aktar",
+    "Export Settings": "Ayarları Dışa Aktar",
+
+    // ---- notifications
+    "Notifications": "Bildirimler",
+    "Notification Settings": "Bildirim Ayarları",
+    "Notification Style": "Bildirim Stili",
+    "Only use Desktop notifications when Discord is not focused": "Masaüstü bildirimlerini yalnızca Discord odakta değilken kullan",
+    "Always use Desktop notifications": "Her zaman masaüstü bildirimlerini kullan",
+    "Always use Vencord notifications": "Her zaman Vencord bildirimlerini kullan",
+    "Desktop Notifications": "Masaüstü Bildirimleri",
+    ": Native Desktop notifications (like when you get a ping)": ": Sistemin kendi masaüstü bildirimleri (bahsedildiğinde gelenler gibi)",
+    "Vencord Notifications": "Vencord Bildirimleri",
+    ": These are in-app notifications": ": Uygulama içinde gösterilen bildirimler",
+    "Notification Position": "Bildirim Konumu",
+    "Top Right": "Sağ Üst",
+    "Bottom Right": "Sağ Alt",
+    "Notification Timeout": "Bildirim Süresi",
+    "Set to 0s to never automatically time out": "Kendiliğinden hiç kapanmaması için 0s yap",
+    "Notification Log Limit": "Bildirim Günlüğü Sınırı",
+    "The amount of notifications to save in the log until old ones are removed.": "Eskiler silinmeden önce günlükte tutulacak bildirim sayısı.",
+    "Set to": "Değer",
+    "to disable Notification log and": "ise bildirim günlüğü kapanır,",
+    "to never automatically remove old Notifications": "ise eski bildirimler hiç silinmez",
+    "Desktop Notification Permission denied": "Masaüstü Bildirim İzni reddedildi",
+    "You have denied Notification Permissions. Thus, Desktop notifications will not work!": "Bildirim izinlerini reddettin. Bu yüzden masaüstü bildirimleri çalışmayacak!",
+    "Clear Notification Log": "Bildirim Günlüğünü Temizle",
+    "Do it!": "Yap!",
+    "Dismiss Notification": "Bildirimi Kapat",
+
+    // ---- plugins tab
+    "Plugin Management": "Eklenti Yönetimi",
+    "Press the cog wheel or info icon to get more info on a plugin": "Bir eklenti hakkında daha fazla bilgi için dişli ya da bilgi simgesine bas",
+    "Plugins with a cog wheel have settings you can modify!": "Dişli simgesi olan eklentilerin değiştirebileceğin ayarları var!",
+    "Search for a plugin...": "Eklenti ara...",
+    "Filter by Type": "Türe Göre Filtrele",
+    "Filter by Tags": "Etiketlere Göre Filtrele",
+    "Show All": "Tümünü Göster",
+    "Show Enabled": "Etkinleri Göster",
+    "Show Disabled": "Devre Dışıları Göster",
+    "Show New": "Yenileri Göster",
+    "Show Favorites": "Favorileri Göster",
+    "Show API Plugins": "API Eklentilerini Göster",
+    "Show UserPlugins": "UserPlugins'i Göster",
+    "No plugins meet the search criteria.": "Arama ölçütlerine uyan eklenti yok.",
+    "Are you looking for:": "Şunu mu arıyorsun:",
+    "Restart required!": "Yeniden başlatma gerekli!",
+    "The following plugins require a restart:": "Şu eklentiler yeniden başlatma gerektiriyor:",
+    "This plugin is required by:": "Bu eklentiye ihtiyaç duyanlar:",
+    "This plugin is required for THE CORD to function.": "Bu eklenti THE CORD'un çalışması için gerekli.",
+    "Manage plugin UI elements": "Eklenti arayüz öğelerini yönet",
+    "Chatbar Buttons": "Sohbet Çubuğu Düğmeleri",
+    "These are the buttons on the right side of the chat input bar": "Sohbet yazma çubuğunun sağındaki düğmeler",
+    "Message Popover Buttons": "Mesaj Üstü Düğmeleri",
+    "These are the floating buttons on the right when you hover over a message": "Bir mesajın üzerine geldiğinde sağda beliren düğmeler",
+    "Required Plugins": "Gerekli Eklentiler",
+    "NEW": "YENİ",
+
+    // ---- plugin modal
+    "Authors": "Yazarlar",
+    "There are no settings for this plugin.": "Bu eklentinin ayarı yok.",
+    "View more info": "Daha fazla bilgi",
+    "View source code": "Kaynak kodunu görüntüle",
+    "An error occurred while rendering this plugin's custom Info Component": "Bu eklentinin özel bilgi bileşeni gösterilirken bir hata oluştu",
+    "Enter a value": "Bir değer gir",
+    "Enter a number": "Bir sayı gir",
+    "Select an option": "Bir seçenek seç",
+    "Invalid input provided": "Geçersiz giriş",
+    "Restart to apply changes!": "Uygulamak için yeniden başlat!",
+
+    // ---- Settings core plugin
+    "Adds Settings UI and debug info": "Ayarlar arayüzünü ve hata ayıklama bilgilerini ekler",
+    "Settings Location": "Ayarların Konumu",
+    "Where to put the THE CORD settings section": "THE CORD ayarlar bölümünün konulacağı yer",
+    "At the very top": "En üste",
+    "Above the Nitro section": "Nitro bölümünün üstüne",
+    "Below the Nitro section": "Nitro bölümünün altına",
+    "Above Activity Settings": "Etkinlik Ayarlarının üstüne",
+    "Below Activity Settings": "Etkinlik Ayarlarının altına",
+    "At the very bottom": "En alta",
+    "Include Vencord Info When Copying": "Kopyalarken Vencord Bilgilerini Ekle",
+    "Also copy THE CORD info (THE CORD, Electron, Chromium) when clicking the version info in the bottom left area of the Settings page": "Ayarlar sayfasının sol altındaki sürüm bilgisine tıklayınca THE CORD bilgilerini de (THE CORD, Electron, Chromium) kopyala",
+    "Disables Discord's analytics and crash reporting": "Discord'un analizlerini ve çökme raporlamasını kapatır",
+    "Disable Analytics": "Analizleri Kapat",
+    "Disable Discord's tracking (analytics/'science')": "Discord'un izlemesini kapat (analytics/'science')",
+
+    // ---- prompts
+    "Restart Required": "Yeniden Başlatma Gerekli",
+    "A restart is required to apply this change": "Bu değişikliği uygulamak için yeniden başlatma gerekiyor",
+    "Restart now": "Şimdi yeniden başlat",
+    "Later!": "Sonra!",
+    "Are you sure?": "Emin misin?",
+    "Nevermind": "Vazgeç",
+    "Oh no!": "Olamaz!",
+
+    // ---- themes
+    "Theme Performance": "Tema Performansı",
+    "Local Themes": "Yerel Temalar",
+    "Online Themes": "Çevrimiçi Temalar",
+    "Open Themes Folder": "Temalar Klasörünü Aç",
+    "Load missing Themes": "Eksik Temaları Yükle",
+    "Find Themes:": "Tema bul:",
+    "BetterDiscord theme list": "BetterDiscord tema listesi",
+    "External Resources": "Dış Kaynaklar",
+    "For security reasons, loading resources (styles, fonts, images, ...) from most sites is blocked.": "Güvenlik nedeniyle çoğu siteden kaynak (stil, yazı tipi, görsel, ...) yüklemek engellenir.",
+    "Make sure all your assets are hosted on GitHub, GitLab, Codeberg, Imgur, Discord or Google Fonts.": "Tüm dosyalarının GitHub, GitLab, Codeberg, Imgur, Discord veya Google Fonts üzerinde barındırıldığından emin ol.",
+    "If using the BD site, click on \"Download\" and place the downloaded .theme.css file into your themes folder.": "BD sitesini kullanıyorsan \"Download\"a tıkla ve indirilen .theme.css dosyasını temalar klasörüne koy.",
+    "Paste links to css files here": "CSS dosyalarının bağlantılarını buraya yapıştır",
+    "One link per line": "Her satıra bir bağlantı",
+    "Make sure to use direct links to files (raw or github.io)!": "Dosyalara doğrudan bağlantı kullan (raw veya github.io)!",
+    "You can prefix lines with @light or @dark to toggle them based on your Discord theme": "Satırların başına @light veya @dark ekleyerek Discord temana göre açılıp kapanmalarını sağlayabilirsin",
+    "Enter Theme Links...": "Tema Bağlantılarını Gir...",
+    "Website": "Web sitesi",
+    "Invalid or expired invite": "Geçersiz veya süresi dolmuş davet",
+    "Blocked Resources": "Engellenen Kaynaklar",
+    "Blocked URLs": "Engellenen URL'ler",
+    "Some images, styles, or fonts were blocked because they come from disallowed domains.": "Bazı görseller, stiller veya yazı tipleri izin verilmeyen alan adlarından geldiği için engellendi.",
+    "It is highly recommended to move them to GitHub or Imgur. But you may also allow domains if you fully trust them.": "Bunları GitHub veya Imgur'a taşıman şiddetle önerilir. Ama tamamen güvendiğin alan adlarına izin de verebilirsin.",
+};
+
+const rules: Rule[] = [
+    [/^There are (\d+) Updates$/, "$1 güncelleme var"],
+    [/^This will permanently remove (\d+) notifications?\. This action cannot be undone\.$/, "$1 bildirim kalıcı olarak silinecek. Bu işlem geri alınamaz."],
+    [/^Failed to render the (.+) tab\. If this issue persists, try using the installer to reinstall!$/, "$1 sekmesi gösterilemedi. Sorun sürerse yükleyiciyle yeniden kurmayı dene!"],
+    [/^(\d+) plugins? (?:require|requires) a restart$/, "$1 eklenti yeniden başlatma gerektiriyor"],
+];
+
+export default { code: "tr", name: "Türkçe", strings, rules } satisfies LanguagePack;

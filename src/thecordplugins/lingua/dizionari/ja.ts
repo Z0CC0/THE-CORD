@@ -1,0 +1,217 @@
+/*
+ * THE CORD, a Discord client mod (engine derived from Vencord)
+ * Copyright (c) 2026 Z0CC0 and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+/*
+ * Japanese for the engine's own interface (settings section, plugin list,
+ * plugin modal, updater, notifications, prompts). Keys are the exact English
+ * text nodes as rendered. Plugins ship their own strings in a `translations.ja`
+ * map on the plugin object.
+ */
+
+import type { LanguagePack, Rule, Strings } from "../types";
+
+const strings: Strings = {
+    // ---- Lingua plugin
+    "Language": "言語",
+    "Language of THE CORD's interface": "THE CORD のインターフェース言語",
+    "Same as Discord": "Discord と同じ",
+    "English": "英語",
+    "Shows THE CORD's interface in your language (follows Discord's language, or pick one). Turn it off for English": "THE CORD のインターフェースをあなたの言語で表示します（Discord に従うか選択）。英語にするにはオフに",
+
+    // ---- sidebar
+    "Plugins": "プラグイン",
+    "Themes": "テーマ",
+    "THE CORD Settings": "THE CORD 設定",
+
+    // ---- main tab
+    "Quick Actions": "クイック操作",
+    "Notification Log": "通知ログ",
+    "Edit QuickCSS": "QuickCSS を編集",
+    "Relaunch Discord": "Discord を再起動",
+    "Open Settings Folder": "設定フォルダを開く",
+    "View Source Code": "ソースコードを表示",
+    "Settings": "設定",
+    "Hint: You can change the position of this settings section in the": "ヒント：この設定セクションの位置は",
+    "settings of the Settings plugin": "Settings プラグインの設定で変更できます",
+    "Enable Custom CSS": "カスタム CSS を有効化",
+    "Apply your configured QuickCSS": "設定した QuickCSS を適用します",
+    "Enable React Developer Tools": "React Developer Tools を有効化",
+    "Mainly useful for plugin developers. Ignore this if you don't know what it is": "主にプラグイン開発者向けです。何か分からなければ無視してください",
+    "Disable the window frame": "ウィンドウ枠を無効化",
+    "Enable the system's title bar in addition to Discord's custom one": "Discord 独自のタイトルバーに加えてシステムのタイトルバーも表示します",
+    "Enable window transparency": "ウィンドウの透過を有効化",
+    "A theme that supports transparency is required or this will do nothing. Stops the window from being resizable as a side effect": "透過に対応したテーマが必要です。なければ何も変わりません。副作用としてウィンドウのサイズ変更ができなくなります",
+    "Register Ctrl+Q as shortcut to close Discord (Alternative to Alt+F4)": "Ctrl+Q を Discord を閉じるショートカットとして登録（Alt+F4 の代わり）",
+    "Disable minimum window size": "ウィンドウの最小サイズを無効化",
+    "Allows you to resize the window to any size, even smaller than Discord's minimum size": "Discord の最小サイズより小さくても、ウィンドウを任意のサイズに変更できます",
+    "Block Discord Analytics": "Discord の分析データ送信をブロック",
+    "Updates": "更新",
+    "Backup & Restore": "バックアップと復元",
+
+    // ---- updater
+    "Automatically update": "自動更新",
+    "Automatically update THE CORD without confirmation prompt": "確認なしで THE CORD を自動更新します",
+    "Get notified when an automatic update completes": "自動更新の完了時に通知",
+    "Show a notification when THE CORD automatically updates": "THE CORD が自動更新されたときに通知を表示します",
+    "Repo": "リポジトリ",
+    "Failed to retrieve - check console": "取得に失敗しました - コンソールを確認してください",
+    "Loading...": "読み込み中...",
+    "Check for Updates": "更新を確認",
+    "Update Now": "今すぐ更新",
+    "Up to Date!": "最新です！",
+    "No updates found!": "更新はありません！",
+    "There is 1 Update": "1 件の更新があります",
+    "Update Success!": "更新に成功しました！",
+    "Successfully updated. Restart now to apply the changes?": "更新しました。変更を適用するために今すぐ再起動しますか？",
+    "Restart": "再起動",
+    "Not now!": "後で！",
+    "Failed to check updates. Check the console for more info": "更新の確認に失敗しました。詳細はコンソールを確認してください",
+    "An unknown error occurred": "不明なエラーが発生しました",
+    "Oops!": "おっと！",
+    "OK": "OK",
+    "A THE CORD update is available!": "THE CORD の更新があります！",
+    "Click here to view the update": "ここをクリックして更新を表示",
+    "THE CORD has been updated!": "THE CORD が更新されました！",
+    "Click here to restart": "ここをクリックして再起動",
+
+    // ---- backup
+    "Warning": "警告",
+    "Importing a settings file will overwrite your current settings.": "設定ファイルをインポートすると、現在の設定は上書きされます。",
+    "You can import and export your THE CORD settings as a JSON file.": "THE CORD の設定は JSON ファイルとしてインポート・エクスポートできます。",
+    "This allows you to easily transfer your settings to another device,": "これにより、設定を別のデバイスへ簡単に移したり、",
+    "or recover your settings after reinstalling THE CORD or Discord.": "THE CORD や Discord の再インストール後に設定を復元したりできます。",
+    "Settings Export contains:": "エクスポートされる設定：",
+    "— Custom QuickCSS": "— カスタム QuickCSS",
+    "— Theme Links": "— テーマのリンク",
+    "— Plugin Settings": "— プラグインの設定",
+    "Import Settings": "設定をインポート",
+    "Export Settings": "設定をエクスポート",
+
+    // ---- notifications
+    "Notifications": "通知",
+    "Notification Settings": "通知設定",
+    "Notification Style": "通知のスタイル",
+    "Only use Desktop notifications when Discord is not focused": "Discord が非アクティブのときだけデスクトップ通知を使う",
+    "Always use Desktop notifications": "常にデスクトップ通知を使う",
+    "Always use Vencord notifications": "常に Vencord 通知を使う",
+    "Desktop Notifications": "デスクトップ通知",
+    ": Native Desktop notifications (like when you get a ping)": "：OS のネイティブ通知（メンションされたときと同じもの）",
+    "Vencord Notifications": "Vencord 通知",
+    ": These are in-app notifications": "：アプリ内に表示される通知",
+    "Notification Position": "通知の位置",
+    "Top Right": "右上",
+    "Bottom Right": "右下",
+    "Notification Timeout": "通知の表示時間",
+    "Set to 0s to never automatically time out": "0s にすると自動で消えません",
+    "Notification Log Limit": "通知ログの上限",
+    "The amount of notifications to save in the log until old ones are removed.": "古い通知が削除されるまでにログへ保存する通知の数。",
+    "Set to": "値を",
+    "to disable Notification log and": "にすると通知ログを無効化、",
+    "to never automatically remove old Notifications": "にすると古い通知を自動削除しません",
+    "Desktop Notification Permission denied": "デスクトップ通知の権限が拒否されました",
+    "You have denied Notification Permissions. Thus, Desktop notifications will not work!": "通知の権限が拒否されているため、デスクトップ通知は動作しません！",
+    "Clear Notification Log": "通知ログを消去",
+    "Do it!": "実行！",
+    "Dismiss Notification": "通知を閉じる",
+
+    // ---- plugins tab
+    "Plugin Management": "プラグイン管理",
+    "Press the cog wheel or info icon to get more info on a plugin": "歯車または情報アイコンを押すとプラグインの詳細が見られます",
+    "Plugins with a cog wheel have settings you can modify!": "歯車付きのプラグインには変更できる設定があります！",
+    "Search for a plugin...": "プラグインを検索...",
+    "Filter by Type": "種類で絞り込む",
+    "Filter by Tags": "タグで絞り込む",
+    "Show All": "すべて表示",
+    "Show Enabled": "有効のみ表示",
+    "Show Disabled": "無効のみ表示",
+    "Show New": "新着のみ表示",
+    "Show Favorites": "お気に入りのみ表示",
+    "Show API Plugins": "API プラグインを表示",
+    "Show UserPlugins": "UserPlugins を表示",
+    "No plugins meet the search criteria.": "検索条件に一致するプラグインはありません。",
+    "Are you looking for:": "お探しのものはこちらですか：",
+    "Restart required!": "再起動が必要です！",
+    "The following plugins require a restart:": "次のプラグインは再起動が必要です：",
+    "This plugin is required by:": "このプラグインは次のプラグインに必要です：",
+    "This plugin is required for THE CORD to function.": "このプラグインは THE CORD の動作に必要です。",
+    "Manage plugin UI elements": "プラグインの UI 要素を管理",
+    "Chatbar Buttons": "チャットバーのボタン",
+    "These are the buttons on the right side of the chat input bar": "チャット入力欄の右側にあるボタンです",
+    "Message Popover Buttons": "メッセージのポップオーバーボタン",
+    "These are the floating buttons on the right when you hover over a message": "メッセージにカーソルを乗せたとき右側に現れるボタンです",
+    "Required Plugins": "必須プラグイン",
+    "NEW": "NEW",
+
+    // ---- plugin modal
+    "Authors": "作者",
+    "There are no settings for this plugin.": "このプラグインに設定はありません。",
+    "View more info": "詳細を表示",
+    "View source code": "ソースコードを表示",
+    "An error occurred while rendering this plugin's custom Info Component": "このプラグインのカスタム情報コンポーネントの描画中にエラーが発生しました",
+    "Enter a value": "値を入力",
+    "Enter a number": "数値を入力",
+    "Select an option": "項目を選択",
+    "Invalid input provided": "入力が無効です",
+    "Restart to apply changes!": "変更を適用するには再起動してください！",
+
+    // ---- Settings core plugin
+    "Adds Settings UI and debug info": "設定画面とデバッグ情報を追加します",
+    "Settings Location": "設定の位置",
+    "Where to put the THE CORD settings section": "THE CORD 設定セクションを置く場所",
+    "At the very top": "一番上",
+    "Above the Nitro section": "Nitro セクションの上",
+    "Below the Nitro section": "Nitro セクションの下",
+    "Above Activity Settings": "アクティビティ設定の上",
+    "Below Activity Settings": "アクティビティ設定の下",
+    "At the very bottom": "一番下",
+    "Include Vencord Info When Copying": "コピー時に Vencord 情報を含める",
+    "Also copy THE CORD info (THE CORD, Electron, Chromium) when clicking the version info in the bottom left area of the Settings page": "設定ページ左下のバージョン情報をクリックしたとき、THE CORD の情報（THE CORD、Electron、Chromium）も一緒にコピーします",
+    "Disables Discord's analytics and crash reporting": "Discord の分析データ送信とクラッシュレポートを無効化します",
+    "Disable Analytics": "分析データ送信を無効化",
+    "Disable Discord's tracking (analytics/'science')": "Discord のトラッキング（analytics/'science'）を無効化",
+
+    // ---- prompts
+    "Restart Required": "再起動が必要",
+    "A restart is required to apply this change": "この変更を適用するには再起動が必要です",
+    "Restart now": "今すぐ再起動",
+    "Later!": "後で！",
+    "Are you sure?": "本当によろしいですか？",
+    "Nevermind": "やめる",
+    "Oh no!": "しまった！",
+
+    // ---- themes
+    "Theme Performance": "テーマのパフォーマンス",
+    "Local Themes": "ローカルテーマ",
+    "Online Themes": "オンラインテーマ",
+    "Open Themes Folder": "テーマフォルダを開く",
+    "Load missing Themes": "見つからないテーマを読み込む",
+    "Find Themes:": "テーマを探す：",
+    "BetterDiscord theme list": "BetterDiscord のテーマ一覧",
+    "External Resources": "外部リソース",
+    "For security reasons, loading resources (styles, fonts, images, ...) from most sites is blocked.": "セキュリティ上の理由から、ほとんどのサイトからのリソース（スタイル、フォント、画像など）の読み込みはブロックされます。",
+    "Make sure all your assets are hosted on GitHub, GitLab, Codeberg, Imgur, Discord or Google Fonts.": "すべての素材は GitHub、GitLab、Codeberg、Imgur、Discord、Google Fonts のいずれかに置いてください。",
+    "If using the BD site, click on \"Download\" and place the downloaded .theme.css file into your themes folder.": "BD のサイトを使う場合は「Download」をクリックし、ダウンロードした .theme.css ファイルをテーマフォルダに入れてください。",
+    "Paste links to css files here": "ここに CSS ファイルのリンクを貼り付け",
+    "One link per line": "1 行に 1 つのリンク",
+    "Make sure to use direct links to files (raw or github.io)!": "ファイルへの直接リンク（raw または github.io）を使ってください！",
+    "You can prefix lines with @light or @dark to toggle them based on your Discord theme": "行頭に @light または @dark を付けると、Discord のテーマに応じて切り替えられます",
+    "Enter Theme Links...": "テーマのリンクを入力...",
+    "Website": "ウェブサイト",
+    "Invalid or expired invite": "無効または期限切れの招待です",
+    "Blocked Resources": "ブロックされたリソース",
+    "Blocked URLs": "ブロックされた URL",
+    "Some images, styles, or fonts were blocked because they come from disallowed domains.": "一部の画像、スタイル、フォントは、許可されていないドメインから読み込まれるためブロックされました。",
+    "It is highly recommended to move them to GitHub or Imgur. But you may also allow domains if you fully trust them.": "GitHub か Imgur へ移すことを強くおすすめします。完全に信頼できるドメインであれば許可することもできます。",
+};
+
+const rules: Rule[] = [
+    [/^There are (\d+) Updates$/, "$1 件の更新があります"],
+    [/^This will permanently remove (\d+) notifications?\. This action cannot be undone\.$/, "$1 件の通知を完全に削除します。この操作は元に戻せません。"],
+    [/^Failed to render the (.+) tab\. If this issue persists, try using the installer to reinstall!$/, "$1 タブの描画に失敗しました。問題が続く場合は、インストーラーで再インストールしてみてください！"],
+    [/^(\d+) plugins? (?:require|requires) a restart$/, "$1 個のプラグインは再起動が必要です"],
+];
+
+export default { code: "ja", name: "日本語", strings, rules } satisfies LanguagePack;

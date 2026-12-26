@@ -1,0 +1,50 @@
+/* Scam shield: the line under a flagged message. Colours are Discord's own status variables. */
+.tc-chat-scudo-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 8px;
+    margin-top: 4px;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--text-muted);
+}
+
+.tc-chat-scudo-icon {
+    flex: none;
+}
+
+.tc-chat-scudo-label {
+    font-weight: 600;
+}
+
+.tc-chat-scudo-warning .tc-chat-scudo-icon,
+.tc-chat-scudo-warning .tc-chat-scudo-label {
+    color: var(--status-warning);
+}
+
+.tc-chat-scudo-danger .tc-chat-scudo-icon,
+.tc-chat-scudo-danger .tc-chat-scudo-label {
+    color: var(--status-danger);
+}
+
+.tc-chat-scudo-warning .tc-chat-scudo-reason,
+.tc-chat-scudo-danger .tc-chat-scudo-reason {
+    color: var(--text-default, var(--text-normal));
+}
+
+.tc-chat-scudo-reason + .tc-chat-scudo-reason::before {
+    content: "·";
+    margin-right: 8px;
+    color: var(--text-muted);
+}
+
+.tc-chat-scudo-action {
+    all: unset;
+    cursor: pointer;
+    color: var(--text-link);
+}
+
+.tc-chat-scudo-action:is(:hover, :focus-visible) {
+    text-decoration: underline;
+}

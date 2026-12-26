@@ -1,0 +1,155 @@
+/* Platform indicators (from Vencord's PlatformIndicators, GPL-3.0-or-later) */
+.tc-profili-platform {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    vertical-align: top;
+    position: relative;
+}
+
+/* Timeout duration next to the timeout icon (from Vencord's ShowTimeoutDuration, GPL-3.0-or-later) */
+.tc-profili-timeout {
+    display: flex;
+    align-items: center;
+}
+
+.tc-profili-timeout [class*="communicationDisabled"] {
+    margin-right: 0;
+}
+
+/* Free username finder (./usernames) */
+.tc-profili-names-root {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-bottom: 12px;
+}
+
+.tc-profili-names-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tc-profili-names-title {
+    color: var(--text-strong, var(--header-primary));
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.tc-profili-names-note {
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.3;
+}
+
+.tc-profili-names-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.tc-profili-names-row > :first-child:not(.tc-profili-names-segmented) {
+    flex: 1;
+    min-width: 0;
+}
+
+.tc-profili-names-fields {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.tc-profili-names-fields label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tc-profili-names-segmented {
+    display: inline-flex;
+    padding: 2px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+}
+
+.tc-profili-names-segment {
+    padding: 4px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.tc-profili-names-segment-active {
+    background: var(--background-mod-strong);
+    color: var(--text-strong, var(--header-primary));
+}
+
+.tc-profili-names-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-default, var(--text-normal));
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.tc-profili-names-limit {
+    color: var(--status-warning);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.tc-profili-names-answer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.tc-profili-names-markup-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.tc-profili-names-chip {
+    padding: 3px 8px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    background: none;
+    color: var(--text-default, var(--text-normal));
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.tc-profili-names-chip:disabled {
+    cursor: default;
+}
+
+.tc-profili-names-free {
+    color: var(--status-positive);
+}
+
+.tc-profili-names-chip.tc-profili-names-free {
+    border-color: var(--status-positive);
+    font-weight: 600;
+}
+
+.tc-profili-names-chip.tc-profili-names-taken {
+    opacity: 0.45;
+    text-decoration: line-through;
+}
+
+.tc-profili-names-taken,
+.tc-profili-names-invalid {
+    color: var(--text-muted);
+}

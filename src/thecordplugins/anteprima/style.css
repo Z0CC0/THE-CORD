@@ -1,0 +1,25 @@
+/* From Equicord src/equicordplugins/messagePeek/style.css (GPL-3.0-or-later), commit eddb3fc, renamed classes. */
+
+.tc-anteprima-timestamp {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    color: var(--text-default);
+}
+
+[class*="interactiveSelected__"] .tc-anteprima-timestamp {
+    color: var(--white);
+}
+
+[class*="interactive__"]:hover .tc-anteprima-timestamp {
+    display: none;
+}
+
+.tc-anteprima-preview {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}

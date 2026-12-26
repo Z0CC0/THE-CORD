@@ -1,0 +1,217 @@
+/*
+ * THE CORD, a Discord client mod (engine derived from Vencord)
+ * Copyright (c) 2026 Z0CC0 and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+/*
+ * Korean for the engine's own interface (settings section, plugin list,
+ * plugin modal, updater, notifications, prompts). Keys are the exact English
+ * text nodes as rendered. Plugins ship their own strings in a `translations.ko`
+ * map on the plugin object.
+ */
+
+import type { LanguagePack, Rule, Strings } from "../types";
+
+const strings: Strings = {
+    // ---- Lingua plugin
+    "Language": "언어",
+    "Language of THE CORD's interface": "THE CORD 인터페이스 언어",
+    "Same as Discord": "Discord와 동일",
+    "English": "영어",
+    "Shows THE CORD's interface in your language (follows Discord's language, or pick one). Turn it off for English": "THE CORD 인터페이스를 내 언어로 표시해요 (Discord를 따르거나 직접 선택). 영어로 보려면 끄세요",
+
+    // ---- sidebar
+    "Plugins": "플러그인",
+    "Themes": "테마",
+    "THE CORD Settings": "THE CORD 설정",
+
+    // ---- main tab
+    "Quick Actions": "빠른 작업",
+    "Notification Log": "알림 기록",
+    "Edit QuickCSS": "QuickCSS 편집",
+    "Relaunch Discord": "Discord 다시 시작",
+    "Open Settings Folder": "설정 폴더 열기",
+    "View Source Code": "소스 코드 보기",
+    "Settings": "설정",
+    "Hint: You can change the position of this settings section in the": "힌트: 이 설정 섹션의 위치는 여기에서 바꿀 수 있어요:",
+    "settings of the Settings plugin": "Settings 플러그인의 설정",
+    "Enable Custom CSS": "사용자 지정 CSS 사용",
+    "Apply your configured QuickCSS": "작성한 QuickCSS를 적용해요",
+    "Enable React Developer Tools": "React Developer Tools 사용",
+    "Mainly useful for plugin developers. Ignore this if you don't know what it is": "주로 플러그인 개발자에게 유용해요. 무엇인지 모르면 무시하세요",
+    "Disable the window frame": "창 테두리 끄기",
+    "Enable the system's title bar in addition to Discord's custom one": "Discord의 자체 제목 표시줄과 함께 시스템 제목 표시줄도 표시해요",
+    "Enable window transparency": "창 투명도 사용",
+    "A theme that supports transparency is required or this will do nothing. Stops the window from being resizable as a side effect": "투명도를 지원하는 테마가 필요하며, 없으면 아무 변화가 없어요. 부작용으로 창 크기를 조절할 수 없게 돼요",
+    "Register Ctrl+Q as shortcut to close Discord (Alternative to Alt+F4)": "Ctrl+Q를 Discord 종료 단축키로 등록해요 (Alt+F4 대신)",
+    "Disable minimum window size": "창 최소 크기 제한 끄기",
+    "Allows you to resize the window to any size, even smaller than Discord's minimum size": "Discord의 최소 크기보다 작게도 창 크기를 마음대로 조절할 수 있어요",
+    "Block Discord Analytics": "Discord 분석 차단",
+    "Updates": "업데이트",
+    "Backup & Restore": "백업 및 복원",
+
+    // ---- updater
+    "Automatically update": "자동 업데이트",
+    "Automatically update THE CORD without confirmation prompt": "확인 없이 THE CORD를 자동으로 업데이트해요",
+    "Get notified when an automatic update completes": "자동 업데이트가 끝나면 알림 받기",
+    "Show a notification when THE CORD automatically updates": "THE CORD가 자동으로 업데이트되면 알림을 표시해요",
+    "Repo": "저장소",
+    "Failed to retrieve - check console": "가져오지 못했어요 - 콘솔을 확인하세요",
+    "Loading...": "불러오는 중...",
+    "Check for Updates": "업데이트 확인",
+    "Update Now": "지금 업데이트",
+    "Up to Date!": "최신 버전이에요!",
+    "No updates found!": "업데이트가 없어요!",
+    "There is 1 Update": "업데이트 1개가 있어요",
+    "Update Success!": "업데이트 성공!",
+    "Successfully updated. Restart now to apply the changes?": "업데이트했어요. 변경 사항을 적용하려면 지금 다시 시작할까요?",
+    "Restart": "다시 시작",
+    "Not now!": "나중에!",
+    "Failed to check updates. Check the console for more info": "업데이트 확인에 실패했어요. 자세한 내용은 콘솔을 확인하세요",
+    "An unknown error occurred": "알 수 없는 오류가 발생했어요",
+    "Oops!": "이런!",
+    "OK": "확인",
+    "A THE CORD update is available!": "THE CORD 업데이트가 있어요!",
+    "Click here to view the update": "여기를 클릭해 업데이트 보기",
+    "THE CORD has been updated!": "THE CORD가 업데이트됐어요!",
+    "Click here to restart": "여기를 클릭해 다시 시작",
+
+    // ---- backup
+    "Warning": "경고",
+    "Importing a settings file will overwrite your current settings.": "설정 파일을 가져오면 현재 설정을 덮어써요.",
+    "You can import and export your THE CORD settings as a JSON file.": "THE CORD 설정을 JSON 파일로 가져오고 내보낼 수 있어요.",
+    "This allows you to easily transfer your settings to another device,": "이렇게 하면 설정을 다른 기기로 쉽게 옮기거나,",
+    "or recover your settings after reinstalling THE CORD or Discord.": "THE CORD나 Discord를 다시 설치한 뒤 설정을 복구할 수 있어요.",
+    "Settings Export contains:": "내보내는 설정에 포함되는 것:",
+    "— Custom QuickCSS": "— 사용자 지정 QuickCSS",
+    "— Theme Links": "— 테마 링크",
+    "— Plugin Settings": "— 플러그인 설정",
+    "Import Settings": "설정 가져오기",
+    "Export Settings": "설정 내보내기",
+
+    // ---- notifications
+    "Notifications": "알림",
+    "Notification Settings": "알림 설정",
+    "Notification Style": "알림 스타일",
+    "Only use Desktop notifications when Discord is not focused": "Discord가 활성 창이 아닐 때만 데스크톱 알림 사용",
+    "Always use Desktop notifications": "항상 데스크톱 알림 사용",
+    "Always use Vencord notifications": "항상 Vencord 알림 사용",
+    "Desktop Notifications": "데스크톱 알림",
+    ": Native Desktop notifications (like when you get a ping)": ": 시스템 기본 데스크톱 알림이에요 (멘션을 받을 때처럼)",
+    "Vencord Notifications": "Vencord 알림",
+    ": These are in-app notifications": ": 앱 안에서 표시되는 알림이에요",
+    "Notification Position": "알림 위치",
+    "Top Right": "오른쪽 위",
+    "Bottom Right": "오른쪽 아래",
+    "Notification Timeout": "알림 표시 시간",
+    "Set to 0s to never automatically time out": "0s로 설정하면 자동으로 사라지지 않아요",
+    "Notification Log Limit": "알림 기록 한도",
+    "The amount of notifications to save in the log until old ones are removed.": "오래된 알림을 지우기 전까지 기록에 저장할 알림 개수예요.",
+    "Set to": "값이",
+    "to disable Notification log and": "이면 알림 기록을 끄고",
+    "to never automatically remove old Notifications": "이면 오래된 알림을 자동으로 지우지 않아요",
+    "Desktop Notification Permission denied": "데스크톱 알림 권한이 거부됐어요",
+    "You have denied Notification Permissions. Thus, Desktop notifications will not work!": "알림 권한을 거부했어요. 그래서 데스크톱 알림이 작동하지 않아요!",
+    "Clear Notification Log": "알림 기록 지우기",
+    "Do it!": "실행!",
+    "Dismiss Notification": "알림 닫기",
+
+    // ---- plugins tab
+    "Plugin Management": "플러그인 관리",
+    "Press the cog wheel or info icon to get more info on a plugin": "톱니바퀴나 정보 아이콘을 눌러 플러그인 정보를 확인하세요",
+    "Plugins with a cog wheel have settings you can modify!": "톱니바퀴가 있는 플러그인은 설정을 바꿀 수 있어요!",
+    "Search for a plugin...": "플러그인 검색...",
+    "Filter by Type": "유형별 필터",
+    "Filter by Tags": "태그별 필터",
+    "Show All": "모두 보기",
+    "Show Enabled": "켜진 것만",
+    "Show Disabled": "꺼진 것만",
+    "Show New": "새 플러그인",
+    "Show Favorites": "즐겨찾기",
+    "Show API Plugins": "API 플러그인",
+    "Show UserPlugins": "UserPlugins",
+    "No plugins meet the search criteria.": "검색 조건에 맞는 플러그인이 없어요.",
+    "Are you looking for:": "혹시 찾는 것이:",
+    "Restart required!": "다시 시작이 필요해요!",
+    "The following plugins require a restart:": "다음 플러그인은 다시 시작이 필요해요:",
+    "This plugin is required by:": "이 플러그인을 필요로 하는 플러그인:",
+    "This plugin is required for THE CORD to function.": "이 플러그인은 THE CORD가 작동하는 데 필요해요.",
+    "Manage plugin UI elements": "플러그인 UI 요소 관리",
+    "Chatbar Buttons": "채팅창 버튼",
+    "These are the buttons on the right side of the chat input bar": "채팅 입력창 오른쪽에 있는 버튼이에요",
+    "Message Popover Buttons": "메시지 팝오버 버튼",
+    "These are the floating buttons on the right when you hover over a message": "메시지 위에 마우스를 올리면 오른쪽에 뜨는 버튼이에요",
+    "Required Plugins": "필수 플러그인",
+    "NEW": "신규",
+
+    // ---- plugin modal
+    "Authors": "제작자",
+    "There are no settings for this plugin.": "이 플러그인에는 설정이 없어요.",
+    "View more info": "자세한 정보 보기",
+    "View source code": "소스 코드 보기",
+    "An error occurred while rendering this plugin's custom Info Component": "이 플러그인의 사용자 지정 정보 구성 요소를 표시하는 중 오류가 발생했어요",
+    "Enter a value": "값을 입력하세요",
+    "Enter a number": "숫자를 입력하세요",
+    "Select an option": "옵션을 선택하세요",
+    "Invalid input provided": "입력값이 올바르지 않아요",
+    "Restart to apply changes!": "적용하려면 다시 시작하세요!",
+
+    // ---- Settings core plugin
+    "Adds Settings UI and debug info": "설정 UI와 디버그 정보를 추가해요",
+    "Settings Location": "설정 위치",
+    "Where to put the THE CORD settings section": "THE CORD 설정 섹션을 둘 위치",
+    "At the very top": "맨 위",
+    "Above the Nitro section": "Nitro 섹션 위",
+    "Below the Nitro section": "Nitro 섹션 아래",
+    "Above Activity Settings": "활동 설정 위",
+    "Below Activity Settings": "활동 설정 아래",
+    "At the very bottom": "맨 아래",
+    "Include Vencord Info When Copying": "복사할 때 Vencord 정보 포함",
+    "Also copy THE CORD info (THE CORD, Electron, Chromium) when clicking the version info in the bottom left area of the Settings page": "설정 페이지 왼쪽 아래의 버전 정보를 클릭할 때 THE CORD 정보(THE CORD, Electron, Chromium)도 함께 복사해요",
+    "Disables Discord's analytics and crash reporting": "Discord의 분석과 충돌 보고를 꺼요",
+    "Disable Analytics": "분석 끄기",
+    "Disable Discord's tracking (analytics/'science')": "Discord의 추적을 꺼요 (analytics/'science')",
+
+    // ---- prompts
+    "Restart Required": "다시 시작 필요",
+    "A restart is required to apply this change": "이 변경을 적용하려면 다시 시작해야 해요",
+    "Restart now": "지금 다시 시작",
+    "Later!": "나중에!",
+    "Are you sure?": "정말인가요?",
+    "Nevermind": "취소",
+    "Oh no!": "이런!",
+
+    // ---- themes
+    "Theme Performance": "테마 성능",
+    "Local Themes": "로컬 테마",
+    "Online Themes": "온라인 테마",
+    "Open Themes Folder": "테마 폴더 열기",
+    "Load missing Themes": "누락된 테마 불러오기",
+    "Find Themes:": "테마 찾기:",
+    "BetterDiscord theme list": "BetterDiscord 테마 목록",
+    "External Resources": "외부 리소스",
+    "For security reasons, loading resources (styles, fonts, images, ...) from most sites is blocked.": "보안상의 이유로 대부분의 사이트에서 리소스(스타일, 글꼴, 이미지 등)를 불러오는 것이 차단돼요.",
+    "Make sure all your assets are hosted on GitHub, GitLab, Codeberg, Imgur, Discord or Google Fonts.": "모든 에셋을 GitHub, GitLab, Codeberg, Imgur, Discord 또는 Google Fonts에 올려 두세요.",
+    "If using the BD site, click on \"Download\" and place the downloaded .theme.css file into your themes folder.": "BD 사이트를 쓴다면 \"Download\"를 클릭하고 내려받은 .theme.css 파일을 테마 폴더에 넣으세요.",
+    "Paste links to css files here": "CSS 파일 링크를 여기에 붙여넣으세요",
+    "One link per line": "한 줄에 링크 하나",
+    "Make sure to use direct links to files (raw or github.io)!": "파일로 바로 연결되는 링크를 쓰세요 (raw 또는 github.io)!",
+    "You can prefix lines with @light or @dark to toggle them based on your Discord theme": "줄 앞에 @light 또는 @dark를 붙이면 Discord 테마에 따라 켜고 끌 수 있어요",
+    "Enter Theme Links...": "테마 링크 입력...",
+    "Website": "웹사이트",
+    "Invalid or expired invite": "잘못되었거나 만료된 초대",
+    "Blocked Resources": "차단된 리소스",
+    "Blocked URLs": "차단된 URL",
+    "Some images, styles, or fonts were blocked because they come from disallowed domains.": "허용되지 않은 도메인에서 오는 일부 이미지, 스타일, 글꼴이 차단됐어요.",
+    "It is highly recommended to move them to GitHub or Imgur. But you may also allow domains if you fully trust them.": "GitHub나 Imgur로 옮기는 것을 강력히 권해요. 완전히 신뢰하는 도메인이라면 허용할 수도 있어요.",
+};
+
+const rules: Rule[] = [
+    [/^There are (\d+) Updates$/, "업데이트 $1개가 있어요"],
+    [/^This will permanently remove (\d+) notifications?\. This action cannot be undone\.$/, "알림 $1개를 영구히 삭제해요. 되돌릴 수 없어요."],
+    [/^Failed to render the (.+) tab\. If this issue persists, try using the installer to reinstall!$/, "$1 탭을 표시하지 못했어요. 문제가 계속되면 설치 프로그램으로 다시 설치해 보세요!"],
+    [/^(\d+) plugins? (?:require|requires) a restart$/, "플러그인 $1개가 다시 시작이 필요해요"],
+];
+
+export default { code: "ko", name: "한국어", strings, rules } satisfies LanguagePack;

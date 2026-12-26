@@ -1,0 +1,217 @@
+/*
+ * THE CORD, a Discord client mod (engine derived from Vencord)
+ * Copyright (c) 2026 Z0CC0 and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+/*
+ * Russian for the engine's own interface (settings section, plugin list,
+ * plugin modal, updater, notifications, prompts). Keys are the exact English
+ * text nodes as rendered. Plugins ship their own strings in a `translations.ru`
+ * map on the plugin object.
+ */
+
+import type { LanguagePack, Rule, Strings } from "../types";
+
+const strings: Strings = {
+    // ---- Lingua plugin
+    "Language": "Язык",
+    "Language of THE CORD's interface": "Язык интерфейса THE CORD",
+    "Same as Discord": "Как в Discord",
+    "English": "Английский",
+    "Shows THE CORD's interface in your language (follows Discord's language, or pick one). Turn it off for English": "Показывает интерфейс THE CORD на твоём языке (как в Discord или выбери свой). Выключи для английского",
+
+    // ---- sidebar
+    "Plugins": "Плагины",
+    "Themes": "Темы",
+    "THE CORD Settings": "Настройки THE CORD",
+
+    // ---- main tab
+    "Quick Actions": "Быстрые действия",
+    "Notification Log": "Журнал уведомлений",
+    "Edit QuickCSS": "Редактировать QuickCSS",
+    "Relaunch Discord": "Перезапустить Discord",
+    "Open Settings Folder": "Открыть папку настроек",
+    "View Source Code": "Исходный код",
+    "Settings": "Настройки",
+    "Hint: You can change the position of this settings section in the": "Подсказка: положение этого раздела можно изменить в",
+    "settings of the Settings plugin": "настройках плагина Settings",
+    "Enable Custom CSS": "Включить пользовательский CSS",
+    "Apply your configured QuickCSS": "Применяет написанный тобой QuickCSS",
+    "Enable React Developer Tools": "Включить React Developer Tools",
+    "Mainly useful for plugin developers. Ignore this if you don't know what it is": "Нужно в основном разработчикам плагинов. Если не знаешь, что это, не трогай",
+    "Disable the window frame": "Отключить рамку окна",
+    "Enable the system's title bar in addition to Discord's custom one": "Показывает системную строку заголовка в дополнение к собственной строке Discord",
+    "Enable window transparency": "Включить прозрачность окна",
+    "A theme that supports transparency is required or this will do nothing. Stops the window from being resizable as a side effect": "Нужна тема с поддержкой прозрачности, иначе ничего не изменится. Побочный эффект: окно перестанет менять размер",
+    "Register Ctrl+Q as shortcut to close Discord (Alternative to Alt+F4)": "Закрывать Discord по Ctrl+Q (альтернатива Alt+F4)",
+    "Disable minimum window size": "Отключить минимальный размер окна",
+    "Allows you to resize the window to any size, even smaller than Discord's minimum size": "Позволяет уменьшать окно до любого размера, даже меньше минимума Discord",
+    "Block Discord Analytics": "Блокировать аналитику Discord",
+    "Updates": "Обновления",
+    "Backup & Restore": "Резервная копия и восстановление",
+
+    // ---- updater
+    "Automatically update": "Обновлять автоматически",
+    "Automatically update THE CORD without confirmation prompt": "Обновляет THE CORD без запроса подтверждения",
+    "Get notified when an automatic update completes": "Сообщать о завершении автоматического обновления",
+    "Show a notification when THE CORD automatically updates": "Показывает уведомление, когда THE CORD обновляется сам",
+    "Repo": "Репозиторий",
+    "Failed to retrieve - check console": "Не удалось получить: смотри консоль",
+    "Loading...": "Загрузка...",
+    "Check for Updates": "Проверить обновления",
+    "Update Now": "Обновить сейчас",
+    "Up to Date!": "Всё обновлено!",
+    "No updates found!": "Обновлений не найдено!",
+    "There is 1 Update": "Есть 1 обновление",
+    "Update Success!": "Обновление завершено!",
+    "Successfully updated. Restart now to apply the changes?": "Обновление установлено. Перезапустить сейчас, чтобы применить изменения?",
+    "Restart": "Перезапустить",
+    "Not now!": "Не сейчас",
+    "Failed to check updates. Check the console for more info": "Не удалось проверить обновления. Подробности в консоли",
+    "An unknown error occurred": "Произошла неизвестная ошибка",
+    "Oops!": "Упс!",
+    "OK": "OK",
+    "A THE CORD update is available!": "Доступно обновление THE CORD!",
+    "Click here to view the update": "Нажми сюда, чтобы посмотреть обновление",
+    "THE CORD has been updated!": "THE CORD обновлён!",
+    "Click here to restart": "Нажми сюда, чтобы перезапустить",
+
+    // ---- backup
+    "Warning": "Внимание",
+    "Importing a settings file will overwrite your current settings.": "Импорт файла настроек перезапишет текущие настройки.",
+    "You can import and export your THE CORD settings as a JSON file.": "Настройки THE CORD можно импортировать и экспортировать как файл JSON.",
+    "This allows you to easily transfer your settings to another device,": "Так их легко перенести на другое устройство",
+    "or recover your settings after reinstalling THE CORD or Discord.": "или восстановить после переустановки THE CORD или Discord.",
+    "Settings Export contains:": "Экспорт содержит:",
+    "— Custom QuickCSS": "— пользовательский QuickCSS",
+    "— Theme Links": "— ссылки на темы",
+    "— Plugin Settings": "— настройки плагинов",
+    "Import Settings": "Импортировать настройки",
+    "Export Settings": "Экспортировать настройки",
+
+    // ---- notifications
+    "Notifications": "Уведомления",
+    "Notification Settings": "Настройки уведомлений",
+    "Notification Style": "Стиль уведомлений",
+    "Only use Desktop notifications when Discord is not focused": "Системные уведомления только когда Discord не в фокусе",
+    "Always use Desktop notifications": "Всегда системные уведомления",
+    "Always use Vencord notifications": "Всегда внутренние уведомления",
+    "Desktop Notifications": "Системные уведомления",
+    ": Native Desktop notifications (like when you get a ping)": ": родные уведомления системы (как при упоминании)",
+    "Vencord Notifications": "Внутренние уведомления",
+    ": These are in-app notifications": ": показываются внутри Discord",
+    "Notification Position": "Положение уведомлений",
+    "Top Right": "Сверху справа",
+    "Bottom Right": "Снизу справа",
+    "Notification Timeout": "Время показа уведомлений",
+    "Set to 0s to never automatically time out": "0s = не исчезают сами",
+    "Notification Log Limit": "Размер журнала уведомлений",
+    "The amount of notifications to save in the log until old ones are removed.": "Сколько уведомлений хранить в журнале, прежде чем удалять старые.",
+    "Set to": "Поставь",
+    "to disable Notification log and": "чтобы отключить журнал, и",
+    "to never automatically remove old Notifications": "чтобы никогда не удалять старые автоматически",
+    "Desktop Notification Permission denied": "Разрешение на системные уведомления отклонено",
+    "You have denied Notification Permissions. Thus, Desktop notifications will not work!": "Ты запретил уведомления, поэтому системные уведомления работать не будут!",
+    "Clear Notification Log": "Очистить журнал уведомлений",
+    "Do it!": "Очистить!",
+    "Dismiss Notification": "Закрыть уведомление",
+
+    // ---- plugins tab
+    "Plugin Management": "Управление плагинами",
+    "Press the cog wheel or info icon to get more info on a plugin": "Нажми на шестерёнку или значок информации, чтобы узнать больше о плагине",
+    "Plugins with a cog wheel have settings you can modify!": "У плагинов с шестерёнкой есть настройки, которые можно менять!",
+    "Search for a plugin...": "Поиск плагина...",
+    "Filter by Type": "Фильтр по типу",
+    "Filter by Tags": "Фильтр по тегам",
+    "Show All": "Все",
+    "Show Enabled": "Включённые",
+    "Show Disabled": "Выключенные",
+    "Show New": "Новые",
+    "Show Favorites": "Избранные",
+    "Show API Plugins": "Плагины API",
+    "Show UserPlugins": "UserPlugins",
+    "No plugins meet the search criteria.": "Ни один плагин не подходит под запрос.",
+    "Are you looking for:": "Ты ищешь:",
+    "Restart required!": "Нужен перезапуск!",
+    "The following plugins require a restart:": "Этим плагинам нужен перезапуск:",
+    "This plugin is required by:": "Этот плагин нужен для:",
+    "This plugin is required for THE CORD to function.": "Этот плагин необходим для работы THE CORD.",
+    "Manage plugin UI elements": "Элементы интерфейса плагинов",
+    "Chatbar Buttons": "Кнопки панели чата",
+    "These are the buttons on the right side of the chat input bar": "Кнопки справа от поля ввода сообщения",
+    "Message Popover Buttons": "Кнопки над сообщениями",
+    "These are the floating buttons on the right when you hover over a message": "Всплывающие кнопки справа при наведении на сообщение",
+    "Required Plugins": "Обязательные плагины",
+    "NEW": "НОВОЕ",
+
+    // ---- plugin modal
+    "Authors": "Авторы",
+    "There are no settings for this plugin.": "У этого плагина нет настроек.",
+    "View more info": "Подробнее",
+    "View source code": "Исходный код",
+    "An error occurred while rendering this plugin's custom Info Component": "Ошибка при отображении информационной панели этого плагина",
+    "Enter a value": "Введи значение",
+    "Enter a number": "Введи число",
+    "Select an option": "Выбери вариант",
+    "Invalid input provided": "Недопустимое значение",
+    "Restart to apply changes!": "Перезапусти, чтобы применить изменения!",
+
+    // ---- Settings core plugin
+    "Adds Settings UI and debug info": "Добавляет страницу настроек и отладочную информацию",
+    "Settings Location": "Положение раздела настроек",
+    "Where to put the THE CORD settings section": "Где разместить раздел настроек THE CORD",
+    "At the very top": "В самом верху",
+    "Above the Nitro section": "Над разделом Nitro",
+    "Below the Nitro section": "Под разделом Nitro",
+    "Above Activity Settings": "Над настройками активности",
+    "Below Activity Settings": "Под настройками активности",
+    "At the very bottom": "В самом низу",
+    "Include Vencord Info When Copying": "Копировать вместе с информацией о THE CORD",
+    "Also copy THE CORD info (THE CORD, Electron, Chromium) when clicking the version info in the bottom left area of the Settings page": "Копирует также информацию о THE CORD (THE CORD, Electron, Chromium) при нажатии на версию в левом нижнем углу страницы настроек",
+    "Disables Discord's analytics and crash reporting": "Отключает аналитику и отчёты о сбоях Discord",
+    "Disable Analytics": "Отключить аналитику",
+    "Disable Discord's tracking (analytics/'science')": "Отключает слежку Discord (analytics/'science')",
+
+    // ---- prompts
+    "Restart Required": "Нужен перезапуск",
+    "A restart is required to apply this change": "Чтобы применить это изменение, нужен перезапуск",
+    "Restart now": "Перезапустить сейчас",
+    "Later!": "Позже",
+    "Are you sure?": "Ты уверен?",
+    "Nevermind": "Отмена",
+    "Oh no!": "О нет!",
+
+    // ---- themes
+    "Theme Performance": "Производительность тем",
+    "Local Themes": "Локальные темы",
+    "Online Themes": "Онлайн-темы",
+    "Open Themes Folder": "Открыть папку тем",
+    "Load missing Themes": "Загрузить недостающие темы",
+    "Find Themes:": "Где искать темы:",
+    "BetterDiscord theme list": "список тем BetterDiscord",
+    "External Resources": "Внешние ресурсы",
+    "For security reasons, loading resources (styles, fonts, images, ...) from most sites is blocked.": "Из соображений безопасности загрузка ресурсов (стилей, шрифтов, изображений...) с большинства сайтов заблокирована.",
+    "Make sure all your assets are hosted on GitHub, GitLab, Codeberg, Imgur, Discord or Google Fonts.": "Размещай все ресурсы на GitHub, GitLab, Codeberg, Imgur, Discord или Google Fonts.",
+    "If using the BD site, click on \"Download\" and place the downloaded .theme.css file into your themes folder.": "На сайте BD нажми \"Download\" и положи скачанный файл .theme.css в папку тем.",
+    "Paste links to css files here": "Вставь сюда ссылки на файлы CSS",
+    "One link per line": "Одна ссылка на строку",
+    "Make sure to use direct links to files (raw or github.io)!": "Используй прямые ссылки на файлы (raw или github.io)!",
+    "You can prefix lines with @light or @dark to toggle them based on your Discord theme": "Поставь @light или @dark в начале строки, чтобы включать её только с этой темой Discord",
+    "Enter Theme Links...": "Ссылки на темы...",
+    "Website": "Сайт",
+    "Invalid or expired invite": "Приглашение недействительно или истекло",
+    "Blocked Resources": "Заблокированные ресурсы",
+    "Blocked URLs": "Заблокированные URL",
+    "Some images, styles, or fonts were blocked because they come from disallowed domains.": "Некоторые изображения, стили или шрифты заблокированы, потому что загружаются с запрещённых доменов.",
+    "It is highly recommended to move them to GitHub or Imgur. But you may also allow domains if you fully trust them.": "Настоятельно советуем перенести их на GitHub или Imgur. Но можно и разрешить домены, которым ты полностью доверяешь.",
+};
+
+const rules: Rule[] = [
+    [/^There are (\d+) Updates$/, "Обновлений: $1"],
+    [/^This will permanently remove (\d+) notifications?\. This action cannot be undone\.$/, "Будет навсегда удалено уведомлений: $1. Это действие нельзя отменить."],
+    [/^Failed to render the (.+) tab\. If this issue persists, try using the installer to reinstall!$/, "Не удалось отобразить вкладку $1. Если проблема повторяется, переустанови через установщик!"],
+    [/^(\d+) plugins? (?:require|requires) a restart$/, "Плагинов, которым нужен перезапуск: $1"],
+];
+
+export default { code: "ru", name: "Русский", strings, rules } satisfies LanguagePack;

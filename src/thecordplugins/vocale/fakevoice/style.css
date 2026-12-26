@@ -1,0 +1,5 @@
+/* your own fake mute / deafen icons in the voice channel list: orange instead of
+   Discord's grey (self) or red (server), so you see at a glance that they are fake */
+.tc-vocale-fake-icon {
+    color: var(--status-warning) !important;
+}

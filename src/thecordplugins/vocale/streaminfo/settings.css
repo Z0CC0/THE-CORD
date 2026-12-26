@@ -1,0 +1,55 @@
+/* from Vencord's CustomRPC (src/plugins/customRPC/settings.css, GPL-3.0-or-later); class prefix renamed to tc-vocale-info- */
+.tc-vocale-info-root {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+
+    & h5 {
+        margin: 0;
+    }
+}
+
+.tc-vocale-info-pair {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: start;
+    gap: 0.5em;
+    width: 100%;
+}
+
+.tc-vocale-info-presets {
+    display: grid;
+    gap: 0.5em;
+}
+
+.tc-vocale-info-preset-create {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5em;
+}
+
+.tc-vocale-info-preset-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 0.5em;
+}
+
+.tc-vocale-info-single {
+    display: grid;
+    gap: 0.5em;
+}
+
+.tc-vocale-info-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.tc-vocale-info-error {
+    color: var(--text-feedback-critical);
+}
+
+/* THE CORD: the fields under the stream info row of the stream preview gallery */
+.tc-vocale-info-panel {
+    padding: 12px 14px;
+    border-top: 1px solid var(--tc-vocale-cs-border);
+}

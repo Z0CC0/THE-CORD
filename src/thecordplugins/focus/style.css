@@ -1,0 +1,306 @@
+/* button in the server list (ui/FocusButton.tsx) */
+.tc-focus-slot {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 8px;
+}
+
+.tc-focus-button {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--background-mod-subtle);
+    color: var(--text-muted);
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.tc-focus-button:hover {
+    background: var(--background-mod-strong);
+    color: var(--text-default);
+}
+
+.tc-focus-button-on,
+.tc-focus-button-on:hover {
+    border-radius: 12px;
+    background: var(--brand-500);
+    color: var(--white);
+}
+
+.tc-focus-button-on svg {
+    width: 14px;
+    height: 14px;
+}
+
+.tc-focus-button-name {
+    overflow: hidden;
+    max-width: 36px;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* shared */
+.tc-focus-section {
+    margin: 16px 0 6px;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.tc-focus-section:first-child {
+    margin-top: 0;
+}
+
+.tc-focus-pill {
+    flex-shrink: 0;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--background-mod-strong);
+    color: var(--text-default);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: none;
+}
+
+.tc-focus-pill-on {
+    background: var(--brand-500);
+    color: var(--white);
+}
+
+.tc-focus-hint {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+/* recap panel (recap/RecapModal.tsx) */
+.tc-focus-subtitle {
+    color: var(--text-muted);
+}
+
+.tc-focus-recap {
+    display: flex;
+    flex-direction: column;
+}
+
+.tc-focus-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.tc-focus-row:hover,
+.tc-focus-row:focus-visible {
+    background: var(--background-mod-subtle);
+}
+
+.tc-focus-row-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.tc-focus-row-top b {
+    color: var(--text-default);
+    font-size: 13px;
+}
+
+.tc-focus-where {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tc-focus-time {
+    flex-shrink: 0;
+    margin-left: auto;
+    font-size: 11px;
+}
+
+.tc-focus-excerpt {
+    overflow-wrap: anywhere;
+    color: var(--text-default);
+    font-size: 13px;
+}
+
+.tc-focus-excerpt-none {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.tc-focus-chat {
+    margin-bottom: 4px;
+}
+
+.tc-focus-chat-head .tc-focus-where {
+    color: var(--text-default);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tc-focus-chat > .tc-focus-row:not(.tc-focus-chat-head) {
+    margin-left: 12px;
+    border-left: 2px solid var(--border-subtle);
+    border-radius: 0 6px 6px 0;
+}
+
+.tc-focus-note {
+    margin: 8px 8px 2px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.tc-focus-closed {
+    margin-top: 16px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+/* profiles in the settings and their editor (ui/ProfilesPanel.tsx) */
+.tc-focus-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+.tc-focus-panel-title {
+    color: var(--text-default);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.tc-focus-profile {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.tc-focus-profile-name {
+    display: flex;
+    flex: 1;
+    gap: 6px;
+    align-items: center;
+    min-width: 0;
+    color: var(--text-default);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.tc-focus-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.tc-focus-label {
+    margin-top: 6px;
+    color: var(--text-default);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tc-focus-pick-list {
+    overflow-y: auto;
+    max-height: 168px;
+    margin-top: 4px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+}
+
+.tc-focus-pick-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 4px 8px;
+    color: var(--text-default);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.tc-focus-pick-row:hover {
+    background: var(--background-mod-subtle);
+}
+
+.tc-focus-pick-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tc-focus-pick-sub {
+    flex-shrink: 0;
+    margin-left: auto;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.tc-focus-pick-none {
+    padding: 6px 8px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.tc-focus-days {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.tc-focus-day {
+    padding: 4px 10px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    background: var(--background-mod-subtle);
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.tc-focus-day-on {
+    border-color: transparent;
+    background: var(--brand-500);
+    color: var(--white);
+}
+
+.tc-focus-range {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    color: var(--text-default);
+    font-size: 13px;
+}
+
+.tc-focus-time-input {
+    padding: 4px 6px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    background: var(--background-mod-subtle);
+    color: var(--text-default);
+    color-scheme: light dark;
+    font-family: inherit;
+    font-size: 13px;
+}

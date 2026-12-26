@@ -1,0 +1,393 @@
+/* Sort controls */
+.tc-gifs-sort {
+    display: flex;
+    gap: 24px;
+    padding: 12px;
+    background-color: var(--background-secondary-alt);
+    border-radius: 8px;
+}
+
+.tc-gifs-sort-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.tc-gifs-sort-title {
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.tc-gifs-sort-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: var(--text-default);
+}
+
+.tc-gifs-sort-label:hover {
+    color: var(--text-strong);
+}
+
+.tc-gifs-sort-input {
+    margin: 0;
+    cursor: pointer;
+    accent-color: var(--brand-experiment);
+}
+
+/* Info modals */
+.tc-gifs-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.tc-gifs-info-row:last-child {
+    border-bottom: none;
+}
+
+.tc-gifs-info-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-default);
+}
+
+.tc-gifs-info-text {
+    font-size: 14px;
+    color: var(--text-muted);
+    max-width: 70%;
+    white-space: normal;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Rename / create modals */
+.tc-gifs-rename-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-default);
+    margin: 16px 0 2px;
+}
+
+.tc-gifs-rename-input {
+    outline: 0 solid transparent;
+    transition: outline 0.2s;
+    border-radius: 4px;
+}
+
+.tc-gifs-input-warning {
+    outline: 1px solid var(--text-feedback-critical);
+}
+
+.tc-gifs-warning-text {
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--text-feedback-critical);
+}
+
+/* Move to folder */
+.tc-gifs-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 8px;
+    max-height: 200px;
+    overflow: hidden auto;
+}
+
+.tc-gifs-button {
+    min-width: 0;
+    text-align: center;
+    padding: 8px;
+    background-color: var(--background-secondary);
+    color: var(--text-default);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.15s;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.tc-gifs-button:hover {
+    background-color: var(--background-modifier-hover);
+}
+
+/* Farming panel */
+.tc-gifs-farm {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tc-gifs-farm-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    background-color: var(--background-secondary-alt);
+    border-radius: 8px;
+}
+
+.tc-gifs-farm-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.tc-gifs-farm-status {
+    color: var(--text-muted);
+}
+
+.tc-gifs-farm-actions {
+    flex-shrink: 0;
+}
+
+.tc-gifs-farm-empty {
+    color: var(--text-muted);
+}
+
+/* GIF maker modal (adapted from Equicord's GifMaker styles.css, GPL-3.0-or-later) */
+.tc-gifs-maker-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 500px;
+}
+
+.tc-gifs-maker-preview-section {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.tc-gifs-maker-preview-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+.tc-gifs-maker-preview {
+    border-radius: 8px;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.tc-gifs-maker-preview-generating {
+    opacity: 0.5;
+}
+
+.tc-gifs-maker-preview-crosshair {
+    cursor: crosshair;
+}
+
+.tc-gifs-maker-generating-overlay,
+.tc-gifs-maker-error-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgb(0 0 0 / 50%);
+    border-radius: 8px;
+    color: var(--text-default);
+    font-weight: 600;
+}
+
+.tc-gifs-maker-error-overlay {
+    color: var(--text-feedback-critical);
+    font-size: 13px;
+    padding: 20px;
+    text-align: center;
+}
+
+.tc-gifs-maker-controls {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tc-gifs-maker-heading {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    margin-top: 12px;
+    margin-bottom: 4px;
+    padding-top: 12px;
+    border-top: 1px solid var(--background-modifier-accent);
+}
+
+.tc-gifs-maker-heading:first-of-type {
+    border-top: none;
+    margin-top: 0;
+    padding-top: 0;
+}
+
+.tc-gifs-maker-modes {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.tc-gifs-maker-label {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.tc-gifs-maker-input {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--background-modifier-accent);
+    background: var(--input-background);
+    color: var(--text-default);
+    box-sizing: border-box;
+    font-size: 14px;
+    transition: border-color 0.15s ease;
+}
+
+.tc-gifs-maker-input:focus {
+    outline: none;
+    border-color: var(--brand-experiment);
+}
+
+.tc-gifs-maker-dims-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.tc-gifs-maker-field {
+    flex: 1;
+}
+
+.tc-gifs-maker-section {
+    margin-bottom: 4px;
+}
+
+.tc-gifs-maker-hint {
+    margin-bottom: 8px;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-style: italic;
+}
+
+.tc-gifs-maker-font-selector {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.tc-gifs-maker-font-selector > div {
+    width: 100%;
+}
+
+.tc-gifs-maker-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.tc-gifs-maker-row > div:first-child {
+    min-width: 62px;
+    flex-shrink: 0;
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.tc-gifs-maker-row > span {
+    min-width: 36px;
+    text-align: right;
+    font-size: 13px;
+    color: var(--text-default);
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+/* Sticker import (./stickers) */
+.tc-gifs-stickers-root {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 12px;
+}
+
+.tc-gifs-stickers-drop {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 110px;
+    border: 2px dashed var(--border-subtle);
+    border-radius: 8px;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.tc-gifs-stickers-over {
+    border-color: var(--text-link);
+    color: var(--text-default, var(--text-normal));
+}
+
+.tc-gifs-stickers-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.tc-gifs-stickers-fields label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tc-gifs-stickers-note {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.tc-gifs-stickers-warning {
+    color: var(--status-warning);
+    font-size: 12px;
+    line-height: 1.3;
+}
+
+.tc-gifs-stickers-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.tc-gifs-stickers-report {
+    color: var(--text-default, var(--text-normal));
+    font-size: 13px;
+}
+
+.tc-gifs-stickers-markup-failed {
+    margin-top: 4px;
+    padding-left: 16px;
+    color: var(--text-muted);
+    font-size: 12px;
+    list-style: disc;
+}

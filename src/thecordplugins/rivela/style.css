@@ -1,0 +1,150 @@
+/* event log (eventi/) */
+.tc-rivela-ev-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 8px;
+}
+
+.tc-rivela-ev-filter {
+    padding: 4px 10px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    background: var(--background-mod-subtle);
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.tc-rivela-ev-filter:hover {
+    color: var(--text-default);
+}
+
+.tc-rivela-ev-filter-active {
+    background: var(--brand-500);
+    border-color: transparent;
+    color: var(--white);
+}
+
+.tc-rivela-ev-toolbar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.tc-rivela-ev-toolbar > :last-child {
+    flex: 1;
+}
+
+.tc-rivela-ev-guild {
+    min-width: 160px;
+    max-width: 240px;
+}
+
+.tc-rivela-ev-count {
+    margin-bottom: 8px;
+    color: var(--text-muted);
+}
+
+.tc-rivela-ev-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.tc-rivela-ev-row {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    padding: 6px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.tc-rivela-ev-row:hover {
+    background: var(--background-mod-subtle);
+}
+
+.tc-rivela-ev-avatar {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.tc-rivela-ev-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.tc-rivela-ev-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.tc-rivela-ev-top b {
+    color: var(--text-default);
+    font-size: 13px;
+}
+
+.tc-rivela-ev-badge {
+    flex-shrink: 0;
+    padding: 1px 6px;
+    border-radius: 4px;
+    color: var(--white);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.tc-rivela-ev-badge-positive {
+    background: var(--status-positive);
+}
+
+.tc-rivela-ev-badge-danger {
+    background: var(--status-danger);
+}
+
+.tc-rivela-ev-badge-warning {
+    background: var(--status-warning);
+}
+
+.tc-rivela-ev-badge-brand {
+    background: var(--brand-500);
+}
+
+.tc-rivela-ev-badge-muted {
+    background: var(--background-mod-strong);
+    color: var(--text-default);
+}
+
+.tc-rivela-ev-time {
+    flex-shrink: 0;
+    margin-left: auto;
+    font-size: 11px;
+}
+
+.tc-rivela-ev-text {
+    overflow-wrap: anywhere;
+    color: var(--text-default);
+    font-size: 13px;
+}
+
+.tc-rivela-ev-pages {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
