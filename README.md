@@ -1,47 +1,127 @@
-# THE CORD
-
-<p>
-  <img alt="Windows 11" src="https://img.shields.io/badge/Windows-11-000?style=flat-square">
-  <img alt="macOS 15+" src="https://img.shields.io/badge/macOS-15+-000?style=flat-square">
-  <img alt="Discord 1.0.9275 on Windows, 0.0.429 on macOS, build 700817" src="https://img.shields.io/badge/Discord-1.0.9275%20Windows%20%C2%B7%200.0.429%20macOS%20%C2%B7%20build%20700817-5865F2?style=flat-square&logo=discord&logoColor=white">
+<p align="center">
+  <img src="docs/cover.png" alt="THE CORD" width="100%">
 </p>
 
-> [!IMPORTANT]
-> **This project is closed and no longer supported.** I have stopped updating it, so it is not guaranteed to work with current or future versions of Discord.
->
-> This does not rule out future updates: requests for fixes can be opened in the [issues](https://github.com/Z0CC0/THE-CORD/issues) and may be considered, with no promise of an answer or a fix. You are free to [fork it](#modify-it) and carry it on.
+<h1 align="center">THE CORD</h1>
 
-A client mod for the Discord desktop app: 13 plugins, one per topic, each made of features with their own switch. The interface is in English and 11 other languages.
+<p align="center">
+  A client mod for the Discord desktop app: 13 plugins, one per topic.<br>
+  <b>Few large plugins, with a switch for every feature, in 12 languages.</b>
+</p>
+
+<p align="center">
+  <img alt="version" src="https://img.shields.io/badge/version-0.1.1-d31313?style=flat-square">
+  <img alt="Windows" src="https://img.shields.io/badge/Windows-11-000?style=flat-square">
+  <img alt="macOS" src="https://img.shields.io/badge/macOS-15%2B-000?style=flat-square">
+  <img alt="Linux" src="https://img.shields.io/badge/Linux-not%20supported-555?style=flat-square">
+  <img alt="license" src="https://img.shields.io/badge/license-GPL--3.0--or--later-000?style=flat-square">
+</p>
+
+<p align="center">
+  <a href="#install"><b>Download</b></a> ·
+  <a href="#what-it-does">What it does</a> ·
+  <a href="#how-much-it-weighs">How much it weighs</a> ·
+  <a href="#build-it">Build it</a> ·
+  <a href="https://github.com/Z0CC0/THE-CORD/releases">Changelog</a>
+</p>
+
+---
+
+> [!WARNING]
+> **This project is closed and no longer supported**: it may not work with current or future versions of Discord.
+> Client mods are also against Discord's Terms of Service: using one can put your account at risk.
+
+## What it is
+
+A modification of the regular Discord desktop app, the one built on Electron. It adds its own plugins and a **THE CORD** page in Discord's settings. It does not work with Discord's native Rust client ("Phoenix").
 
 The engine (injector, webpack patcher, settings pages, updater, plugin API) derives from [Vencord](https://github.com/Vendicated/Vencord). THE CORD is not affiliated with Vencord or Discord.
 
-- Client mods are against Discord's Terms of Service: using one can put your account at risk.
-- It works only with the regular Discord app, built on Electron, not with the native Rust client ("Phoenix").
+The interface is in English and 11 other languages. The names of the plugins are Italian.
+
+Requests for fixes can be opened in the [issues](https://github.com/Z0CC0/THE-CORD/issues), with no promise of an answer. You are free to [fork it](docs/modify.md) and carry it on.
+
+## What it does
+
+**What you can do**
+
+- **Messages:** see deleted and edited messages, the last message under every DM, and pop-ups with the text of new ones.
+- **Chat:** get a warning on suspicious links and files, translate messages, export a chat in 9 formats, compress files over the upload limit.
+- **GIFs:** keep the picker open, sort them in folders, write captions, import WhatsApp stickers.
+- **Library:** search every image, video, file and link of your chats in one place.
+- **Layout:** move, resize, hide or float the pieces of Discord's interface.
+- **Focus:** notification profiles with people, words and schedules that always get through, and a recap of what you missed.
+- **Voice and music:** preview a stream without joining, and keep Spotify playing while you talk.
+- **Backup:** save and restore settings and data, in a folder or a git repository.
+
+**What you can't do**
+
+- **Unlock Nitro** or any paid feature: the Pulizia plugin only hides the advertising.
+- **Use it in a browser or on a phone:** it is for the desktop app only.
+- **Use it with Phoenix,** Discord's native client.
+- **Install it with an installer:** it is built from the source.
+- **Have everything on the Mac:** the Spotify media keys and the confirmation before Discord updates are Windows only.
+
+All 13 plugins, one by one: [docs/plugins.md](docs/plugins.md).
+
+## Good and not so good
+
+**Good**
+
+- **Few plugins, easy to find:** 13, one per topic. [Vencord](https://github.com/Vendicated/Vencord) lists more than 100 and [Equicord](https://github.com/Equicord/Equicord) more than 300.
+- **A switch for every feature:** you turn on only the parts of a plugin you want.
+- **No server of its own:** settings, message log and library stay on your computer.
+- **Translated:** the plugins and the engine's pages are in 12 languages.
+
+**Not so good**
+
+- **It is closed:** Vencord and Equicord are maintained. When a Discord update breaks THE CORD, nobody is committed to fixing it.
+- **Harder to install:** Vencord and Equicord have an installer, THE CORD needs Git, Node.js and pnpm.
+- **Fewer features** than both, and no browser version.
+- **Little everyday use** for the scam shield, compression, Focus, Interfaccia, Libreria, Pulizia and Sistema. Their READMEs list what has not been verified inside Discord.
+
+## How much it weighs
+
+| THE CORD 0.1.1 | Weight |
+|---|---|
+| The client, as added to Discord (4 files) | 3.7 MB |
+| Source code, zip | 2.0 MB |
+| Source code, extracted | 5.3 MB |
+| Memory, CPU and video memory with the plugins on | Not measured |
+
+Sizes of the files published on GitHub, read on 1 January 2027. The packages `pnpm install` downloads to build it are not counted.
 
 ## Install
 
-You need [Git](https://git-scm.com), [Node.js](https://nodejs.org) 22 or newer, and [pnpm](https://pnpm.io) (`npm i -g pnpm`).
+| System | Download | Version |
+|---|---|---|
+| **Windows** 11 | the source code, with the commands below | 0.1.1 |
+| **macOS** 15 or later | the source code, with the commands below | 0.1.1 |
+| **Linux** | — | Not supported |
 
-```bash
-git clone https://github.com/Z0CC0/THE-CORD.git
-cd THE-CORD
-pnpm install --frozen-lockfile
-pnpm build
-```
+1. Install [Git](https://git-scm.com), [Node.js](https://nodejs.org) 22 or newer and [pnpm](https://pnpm.io) (`npm i -g pnpm`).
+2. Download and build it:
+
+   ```bash
+   git clone https://github.com/Z0CC0/THE-CORD.git
+   cd THE-CORD
+   pnpm install --frozen-lockfile
+   pnpm build
+   ```
+
+3. Close Discord completely, tray icon included, then run `pnpm inject`. It downloads Vencord's command-line installer and points Discord at the `dist/` folder of your clone.
+4. Open Discord: **THE CORD** is in its settings.
+
+**Keep the folder where it is:** if you move it, run `pnpm inject` again. The files attached to the releases are for the updater, they are not an installer.
 
 On macOS, open Discord once after installing or updating it, before `pnpm inject`: macOS checks a new version the first time it starts and blocks it if it is already modified.
 
-Close Discord completely, tray icon included, then:
-
-```bash
-pnpm inject
-```
-
-This downloads Vencord's command-line installer and points Discord at the `dist/` folder of your clone, so **keep the folder where it is**: if you move it, run `pnpm inject` again. When Discord starts, **THE CORD** appears in its settings.
-
 To remove it, close Discord and run `pnpm uninject`.
 
-On Windows you can double-click the scripts in [`windows/`](windows) instead:
+<details>
+<summary>Windows: scripts to double-click instead of the commands</summary>
+
+They are in [`windows/`](windows):
 
 | Script | What it does |
 |---|---|
@@ -52,69 +132,46 @@ On Windows you can double-click the scripts in [`windows/`](windows) instead:
 | `update-engine.cmd` | Merges the latest Vencord engine and builds |
 | `restart-discord.cmd` | Restarts Discord |
 
-It was developed and used on Windows, where the current Discord version is 1.0.9275 (26 December 2026). On macOS it was tested on 26 December 2026 with Discord 0.0.429 (build 700817) on macOS 27.2, Apple Silicon: it installs and all 13 plugins start. The engine and the installer also support Linux, but THE CORD has not been tested there. Some features (such as the Spotify media keys and the confirmation before Discord updates) are Windows only.
+</details>
 
-## Plugins
+<details>
+<summary>The Discord versions it was used with</summary>
 
-All of them are in Settings > THE CORD > Plugins. The names are Italian; each folder has a README with options, stored data and limits.
+- **Windows:** developed and used there; the Discord version on 26 December 2026 was 1.0.9275.
+- **macOS:** on 26 December 2026, with Discord 0.0.429 (build 700817) on macOS 27.2, Apple Silicon, it installs and all 13 plugins start.
 
-| Plugin | What it does |
-|---|---|
-| [Anteprima](src/thecordplugins/anteprima/README.md) (preview) | Last message under every DM, and pop-ups inside Discord with the text of new messages |
-| [Chat](src/thecordplugins/chat/README.md) | Scam shield for links and files instead of Discord's generic warnings, message translation (Google, DeepL, Kagi), chat export in 9 formats, compression of files over the upload limit, animations always on |
-| [Focus](src/thecordplugins/focus/README.md) | Notification profiles with people, words and schedules that always get through, and a recap of what you missed |
-| [Gifs](src/thecordplugins/gifs/README.md) | Picker that stays open, folders, automatic collection from chosen channels, caption editor, WhatsApp stickers imported as GIFs |
-| [Interfaccia](src/thecordplugins/interfaccia/README.md) (interface) | Discord's layout as pieces to move, resize, hide or float, with ready-made layouts, a visual builder and a code view |
-| [Libreria](src/thecordplugins/libreria/README.md) (library) | Every image, video, GIF, file and link of your chats in one searchable place, stored on your PC |
-| [Lingua](src/thecordplugins/lingua/README.md) (language) | THE CORD's own interface in 11 languages |
-| [Musica](src/thecordplugins/musica/README.md) (music) | Spotify that keeps playing while you talk, and a player at the bottom left |
-| [Profili](src/thecordplugins/profili/README.md) (profiles) | Expanded roles and profiles, platform indicators, timeout countdown, implicit relationships, free username search |
-| [Pulizia](src/thecordplugins/pulizia/README.md) (cleanup) | Hides Nitro, Shop and Quests advertising. It only hides: nothing is unlocked or faked |
-| [Rivela](src/thecordplugins/rivela/README.md) (reveal) | Deleted and edited messages, in chat and in a log on your PC; hidden channels; names instead of IDs; voice, friend and server event log |
-| [Sistema](src/thecordplugins/sistema/README.md) (system) | Backup and restore of settings and data, to a folder or a git repository; Discord updates only after you confirm |
-| [Vocale](src/thecordplugins/vocale/README.md) (voice) | Stream preview without joining, your own picture as your stream's preview, custom stream info, fake mute and deafen |
+</details>
 
-The scam shield and compression in Chat, and the Focus, Interfaccia, Libreria, Pulizia and Sistema plugins, are newer and have had little everyday use. Their READMEs list what has not been verified inside Discord.
+## Your data
 
-## Where your data is
+Settings, QuickCSS and themes are in the `THE CORD` folder of your application data (`%APPDATA%\THE CORD` on Windows), and so are saved files. Plugin data (GIF folders, message log, library, layouts, profiles) is in Discord's IndexedDB. The Sistema plugin backs all of it up.
 
-Settings, QuickCSS and themes are in the `THE CORD` folder of your application data (`%APPDATA%\THE CORD` on Windows). Plugin data (GIF folders, message log, library, layouts, profiles) is in Discord's IndexedDB, and saved files are in subfolders of the same `THE CORD` folder. The Sistema plugin backs all of it up. Nothing is sent to a server of this project: there is none.
+Nothing is sent to a server of this project: there is none. If you translate a message, its text goes to the service you choose: Google, DeepL or Kagi.
 
-## Modify it
+## From the terminal
 
-```text
-src/
-  thecordplugins/   THE CORD's plugins: start here
-  shared/brand.ts   the visible name, to change in your own fork
-  userplugins/      your private experiments, ignored by git (create it)
-  everything else   the engine, from Vencord
-windows/            scripts to double-click
-docs/               how plugins and patches work, how to inspect Discord
-scripts/            build tools
-packages/           type definitions
-browser/            web build, from Vencord
-patches/            fix for a lint dependency
-AGENTS.md           project rules, components and translations
+```bash
+pnpm build      # compile into dist/
+pnpm inject     # install into Discord, which must be closed
+pnpm uninject   # remove it
 ```
 
-To add a plugin, create `src/thecordplugins/<name>/index.ts` (or `index.tsx`):
+For an AI or a contributor: [AGENTS.md](AGENTS.md).
 
-```ts
-import definePlugin from "@utils/types";
+## Build it
 
-export default definePlugin({
-    name: "MyPlugin",
-    description: "What it does",
-    authors: [{ name: "You", id: 0n }],
-    start() {
-        console.log("Hello from MyPlugin");
-    }
-});
+You need what [Install](#install) asks for. After a change, from the folder of the clone:
+
+**Windows**
+
+```powershell
+pnpm build
+pnpm testTsc
+pnpm lint
+windows\restart-discord.cmd
 ```
 
-Run `pnpm build`, restart Discord and turn it on in Settings > THE CORD > Plugins.
-
-Check your changes with:
+**macOS**
 
 ```bash
 pnpm build
@@ -122,26 +179,11 @@ pnpm testTsc
 pnpm lint
 ```
 
-The updater inside Discord follows the `origin` remote of the clone it was built from, so a fork updates from the fork.
-
-### Updating the engine
-
-When a Discord update breaks the client, the fix usually comes from Vencord. On Windows run `windows/update-engine.cmd`. By hand:
-
-```bash
-git remote add upstream https://github.com/Vendicated/Vencord.git
-git fetch upstream main
-git replace --graft $(git rev-list --max-parents=0 main) a846785482f96c50f1160a04217e1e90283d2ec1
-git merge upstream/main
-```
-
-The first and third lines are needed only once per clone. This repository starts from a single commit, so the third line tells git which Vencord commit the engine comes from. Expect conflicts, mostly on Vencord plugins that THE CORD does not include. The merge brings Vencord's whole history with it: squash it into one commit if you do not want that in your repository.
+Then restart Discord. How to add a plugin, the folders and how to update the engine: [docs/modify.md](docs/modify.md).
 
 ## License
 
 [GPL-3.0-or-later](LICENSE). You can use, change and redistribute THE CORD, as long as modified versions you distribute stay under the same license, with their source code. It cannot be released under a more permissive license such as MIT, because it derives from GPL code.
-
-## Credits
 
 - [Vencord](https://github.com/Vendicated/Vencord) by Vendicated and contributors: the engine and several plugins (GPL-3.0-or-later).
 - [Equicord](https://github.com/Equicord/Equicord): parts of Anteprima, Chat, Gifs, Profili, Pulizia and Vocale (GPL-3.0-or-later).
